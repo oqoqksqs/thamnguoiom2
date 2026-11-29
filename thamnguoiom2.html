@@ -1,0 +1,2959 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Gửi Cậu Một Chút Nắng 🌹✨</title>
+
+  <!-- Tải Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Phông chữ văn học & ngọt ngào hỗ trợ đầy đủ tiếng Việt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Cấu hình bảng màu Hồng Sáng - Vàng Nắng - Giấy Sách Văn Học -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rosebright: {
+              50: '#FFF1F6',
+              100: '#FFE0EC',
+              200: '#FFC2D9',
+              300: '#FF94BD',
+              400: '#FF5C9D',
+              500: '#F43683',
+              600: '#DB1F6B',
+            },
+            sunshine: {
+              50: '#FFFDF0',
+              100: '#FFF7CC',
+              200: '#FFEC99',
+              300: '#FFDD66',
+              400: '#FFD038',
+              500: '#F5B800',
+            },
+            paper: {
+              50: '#FFFDF9',
+              100: '#FDF7EC',
+              200: '#F7EBD6',
+            },
+            ink: {
+              primary: '#4A2B36',
+              secondary: '#764B5A',
+              muted: '#9D7382',
+            },
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            literary: ['"Lora"', 'Georgia', 'serif'],
+            script: ['"Dancing Script"', 'cursive'],
+            ui: ['"Quicksand"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BẢNG MÀU, CHẤT LIỆU SÁCH VĂN HỌC & HIỆU ỨNG CHUYỂN ĐỘNG
+       ===================================================================== */
+    :root {
+      --pink-glow: rgba(255, 92, 157, 0.35);
+      --gold-glow: rgba(255, 208, 56, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+      font-family: 'Quicksand', sans-serif;
+      color: #4a2b36;
+      background: radial-gradient(circle at 12% 14%, #fff2b2 0%, rgba(255, 242, 178, 0) 42%),
+        radial-gradient(circle at 88% 18%, #ffc8de 0%, rgba(255, 200, 222, 0) 46%),
+        radial-gradient(circle at 50% 92%, #ffe3ef 0%, rgba(255, 227, 239, 0) 55%),
+        linear-gradient(155deg, #fff7fb 0%, #fffbef 52%, #ffeaf3 100%);
+    }
+
+    body {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Chiều cao khung nhìn chuẩn cho iPhone Safari (tránh bị thanh địa chỉ che) */
+    .min-h-dvh {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .safe-top-sticky {
+      top: max(0.75rem, env(safe-area-inset-top));
+    }
+
+    /* Canvas cánh hoa hồng và bụi nắng rơi phủ toàn nền */
+    #petalCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* =====================================================================
+       BÌA SÁCH CỨNG VĂN HỌC 3D (TRANG MỞ ĐẦU)
+       ===================================================================== */
+    .book-stage {
+      -webkit-perspective: 1600px;
+      perspective: 1600px;
+    }
+
+    .hardcover-book {
+      position: relative;
+      background: linear-gradient(140deg, #ff69a8 0%, #ff85b8 42%, #ff5c9d 78%, #e8327c 100%);
+      border-radius: 10px 26px 26px 10px;
+      box-shadow: -14px 18px 38px rgba(176, 48, 102, 0.28),
+        0 10px 25px rgba(255, 195, 45, 0.22),
+        inset 10px 0 18px rgba(135, 16, 65, 0.25),
+        inset -3px 0 8px rgba(255, 240, 190, 0.45);
+      -webkit-transform-style: preserve-3d;
+      transform-style: preserve-3d;
+      -webkit-transform-origin: left center;
+      transform-origin: left center;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    }
+
+    .hardcover-book:hover {
+      transform: rotateY(-5deg) translateY(-4px);
+    }
+
+    .hardcover-book.opening {
+      transform: rotateY(-108deg) scale(1.03);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Gáy sách nổi */
+    .hardcover-book::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      border-radius: 10px 0 0 10px;
+      background: linear-gradient(
+        90deg,
+        rgba(130, 18, 66, 0.38) 0%,
+        rgba(255, 224, 150, 0.3) 38%,
+        rgba(130, 18, 66, 0.18) 72%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Viền gáy trang giấy trắng kem phía cạnh phải bìa sách */
+    .hardcover-book::after {
+      content: '';
+      position: absolute;
+      right: -8px;
+      top: 12px;
+      bottom: 12px;
+      width: 10px;
+      border-radius: 0 8px 8px 0;
+      background: repeating-linear-gradient(
+        90deg,
+        #fffdf7 0px,
+        #fffdf7 2px,
+        #f2dfc2 2px,
+        #f2dfc2 3px
+      );
+      box-shadow: 3px 4px 10px rgba(120, 45, 76, 0.18);
+      pointer-events: none;
+    }
+
+    /* Khung ép kim vàng cổ điển trên bìa */
+    .gold-emboss-frame {
+      border: 1.5px solid rgba(255, 232, 145, 0.82);
+      box-shadow: inset 0 0 0 4px rgba(255, 92, 157, 0.35),
+        inset 0 0 0 5.5px rgba(255, 232, 145, 0.55);
+    }
+
+    .gold-text {
+      background: linear-gradient(180deg, #fffdf0 0%, #ffe680 48%, #ffca3a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(138, 22, 70, 0.35));
+    }
+
+    /* Nút con dấu sáp vàng mở sách */
+    .wax-seal-btn {
+      background: linear-gradient(135deg, #fff4b8 0%, #ffd54f 52%, #ffb703 100%);
+      box-shadow: 0 8px 20px rgba(145, 32, 75, 0.3),
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 6px rgba(196, 128, 0, 0.35);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 12px 26px rgba(145, 32, 75, 0.38),
+        0 0 18px rgba(255, 213, 79, 0.65),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    }
+
+    .wax-seal-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    /* =====================================================================
+       CUỐN SÁCH MỞ ĐÔI & CHẤT LIỆU GIẤY KEM VĂN HỌC
+       ===================================================================== */
+    .open-book-shell {
+      position: relative;
+      background: linear-gradient(135deg, #ff7eb3 0%, #ff5c9d 50%, #ffcf4d 100%);
+      padding: 10px;
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(188, 60, 114, 0.2),
+        0 8px 20px rgba(245, 184, 0, 0.14);
+    }
+
+    .book-paper {
+      position: relative;
+      background-color: #fffcf5;
+      background-image: radial-gradient(rgba(255, 148, 189, 0.14) 1px, transparent 1px),
+        linear-gradient(180deg, #fffdf8 0%, #fdf7ec 100%);
+      background-size: 22px 22px, 100% 100%;
+      border-radius: 20px;
+      box-shadow: inset 0 0 36px rgba(235, 198, 145, 0.28);
+    }
+
+    /* Đường gáy sách ở giữa trên màn hình lớn */
+    @media (min-width: 1024px) {
+      .book-spine-shadow {
+        position: relative;
+      }
+      .book-spine-shadow::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 44px;
+        transform: translateX(-50%);
+        background: linear-gradient(
+          90deg,
+          rgba(165, 115, 90, 0) 0%,
+          rgba(165, 115, 90, 0.08) 38%,
+          rgba(120, 72, 85, 0.15) 50%,
+          rgba(165, 115, 90, 0.08) 62%,
+          rgba(165, 115, 90, 0) 100%
+        );
+        pointer-events: none;
+        z-index: 4;
+      }
+    }
+
+    /* Dải ruy-băng đánh dấu trang sách */
+    .silk-ribbon {
+      position: absolute;
+      top: -6px;
+      right: 28px;
+      width: 28px;
+      height: 62px;
+      background: linear-gradient(180deg, #ff4f97 0%, #ff82b6 65%, #ff5c9d 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+      box-shadow: 0 6px 14px rgba(219, 31, 107, 0.28);
+      transform-origin: top center;
+      animation: ribbonSway 4.2s ease-in-out infinite;
+      z-index: 10;
+    }
+
+    @keyframes ribbonSway {
+      0%,
+      100% {
+        transform: rotate(-2deg);
+      }
+      50% {
+        transform: rotate(3deg);
+      }
+    }
+
+    /* Chữ cái mở đầu Drop-Cap kiểu tiểu thuyết văn học */
+    .literary-dropcap {
+      float: left;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 3.15rem;
+      line-height: 0.86;
+      padding-right: 0.45rem;
+      padding-top: 0.16rem;
+      font-weight: 700;
+      background: linear-gradient(160deg, #f43683 0%, #ff79b0 55%, #f5b800 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* Hiệu ứng từng câu hiện ra một cách dịu dàng */
+    .sentence-block {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 0.55s ease, border-color 0.55s ease;
+    }
+
+    .sentence-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .sentence-active-glow {
+      background: linear-gradient(90deg, rgba(255, 224, 236, 0.62) 0%, rgba(255, 247, 204, 0.45) 100%);
+      border-left: 3px solid #ff5c9d;
+    }
+
+    .sentence-settled {
+      background: transparent;
+      border-left: 3px solid rgba(255, 148, 189, 0.32);
+    }
+
+    /* Con trỏ ngòi bút mực đang viết */
+    .ink-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background: #ff5c9d;
+      margin-left: 3px;
+      vertical-align: -0.16em;
+      border-radius: 2px;
+      animation: blinkInk 0.78s steps(2, start) infinite;
+    }
+
+    @keyframes blinkInk {
+      0%,
+      49% {
+        opacity: 1;
+      }
+      50%,
+      100% {
+        opacity: 0;
+      }
+    }
+
+    /* Chữ ký "Luv u !!!" lấp lánh ấm áp */
+    .luv-u-signature {
+      font-family: 'Dancing Script', cursive;
+      padding: 0 6px;
+      background: linear-gradient(125deg, #f43683 0%, #ff6da8 45%, #f5a600 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(255, 92, 157, 0.32));
+    }
+
+    /* =====================================================================
+       ĐĨA THAN NHẠC & BÉ SQUISHY ĐÀN HỒI CHẬM TĂNG (SLOW-RISING FOAM)
+       ===================================================================== */
+    .vinyl-spin {
+      animation: spinSlow 6s linear infinite;
+    }
+
+    .vinyl-spin.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes spinSlow {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .squishy-body {
+      cursor: pointer;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+      transform-origin: center 78%;
+      will-change: transform;
+      filter: drop-shadow(0 12px 18px rgba(244, 54, 131, 0.22));
+    }
+
+    .squishy-float {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .candy-btn {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease,
+        background-color 0.2s ease;
+    }
+
+    .candy-btn:hover {
+      transform: translateY(-1.5px);
+    }
+
+    .candy-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Bong bóng lời nhắn từ bé Squishy */
+    .speech-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Toast thông báo mềm mại (không dùng alert) */
+    #toastBox {
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Khung nhúng YouTube ẩn gọn gàng */
+    .yt-hidden-holder {
+      position: fixed;
+      width: 2px;
+      height: 2px;
+      bottom: 0;
+      right: 0;
+      opacity: 0.001;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    /* =====================================================================
+       HIỆU ỨNG NỞ RỘ NGUYÊN BÓ HOA HỒNG LỚN TẶNG CẬU
+       ===================================================================== */
+    #bouquetModal {
+      transition: opacity 0.4s ease;
+      padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+    }
+
+    #bouquetModal .bouquet-card {
+      transform: translateY(28px) scale(0.9);
+      opacity: 0;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    #bouquetModal.is-open .bouquet-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .bouquet-wrap-rise {
+      opacity: 0;
+      transform: translateY(22px) scale(0.92);
+      transform-origin: 180px 330px;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+    }
+
+    #bouquetModal.is-open .bouquet-wrap-rise {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Từng bông hồng nở bung lần lượt mượt mà trên cả iPhone Safari */
+    .rose-bloom {
+      opacity: 0;
+      transform: scale(0.08) rotate(-16deg);
+      transform-origin: 0px 0px;
+      transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+      transition-delay: var(--bloom-delay, 0.1s);
+    }
+
+    #bouquetModal.is-open .rose-bloom {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    .bouquet-sway {
+      animation: bouquetGentleSway 4.8s ease-in-out infinite;
+      transform-origin: 50% 88%;
+    }
+
+    @keyframes bouquetGentleSway {
+      0%,
+      100% {
+        transform: rotate(-1.2deg);
+      }
+      50% {
+        transform: rotate(1.2deg);
+      }
+    }
+
+    .bouquet-sparkle {
+      animation: sparklePulse 2.4s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes sparklePulse {
+      0%,
+      100% {
+        opacity: 0.45;
+        transform: scale(0.82);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.18);
+      }
+    }
+  </style>
+</head>
+<body class="relative min-h-screen selection:bg-rosebright-200 selection:text-ink-primary">
+  <!-- Nền cánh hoa hồng & bụi nắng lấp lánh tương tác -->
+  <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+  <!-- Trình phát YouTube IFrame API (đoạn 1:39 - 2:20 của TfDHpsZQYeE) -->
+  <div class="yt-hidden-holder" aria-hidden="true">
+    <div id="yt-player"></div>
+  </div>
+
+  <!-- Thông báo nhỏ dịu dàng phía trên -->
+  <div
+    id="toastBox"
+    role="status"
+    aria-live="polite"
+    class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 w-max max-w-[90vw]"
+    style="top: max(1rem, env(safe-area-inset-top));"
+  >
+    <div
+      class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-white/95 backdrop-blur-md border border-rosebright-200 shadow-lg text-xs sm:text-sm font-semibold text-ink-primary text-center"
+    >
+      <span id="toastIcon" class="shrink-0">🌹</span>
+      <span id="toastText">Gửi cậu chút nắng ấm!</span>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MÀN HÌNH 1: BÌA CUỐN SÁCH VĂN HỌC ĐẶC BIỆT
+       ======================================================================= -->
+  <main
+    id="coverScene"
+    class="relative z-10 min-h-dvh overflow-x-hidden flex items-center justify-center px-5 py-10"
+  >
+    <div class="book-stage w-full max-w-md flex flex-col items-center">
+      <!-- Bìa sách cứng màu hồng sáng ép kim vàng -->
+      <div
+        id="bookCoverCard"
+        role="button"
+        tabindex="0"
+        aria-label="Mở sách"
+        class="hardcover-book w-full max-w-[360px] sm:max-w-[395px] p-5 sm:p-6 cursor-pointer select-none"
+      >
+        <div
+          class="gold-emboss-frame rounded-2xl px-6 py-9 sm:py-11 flex flex-col items-center text-center relative overflow-hidden"
+        >
+          <!-- Họa tiết góc hoa văn cổ điển -->
+          <span class="absolute top-3 left-3 text-sunshine-200/80 text-lg select-none">✦</span>
+          <span class="absolute top-3 right-3 text-sunshine-200/80 text-lg select-none">✦</span>
+          <span class="absolute bottom-3 left-3 text-sunshine-200/80 text-lg select-none">✦</span>
+          <span class="absolute bottom-3 right-3 text-sunshine-200/80 text-lg select-none">✦</span>
+
+          <!-- Dòng đề từ văn học trên bìa -->
+          <p class="font-literary italic text-xs sm:text-sm tracking-[0.2em] uppercase text-sunshine-100/95 mb-3">
+            ❦ Cuốn Sách Đặc Biệt ❦
+          </p>
+
+          <!-- Huy hiệu hoa hồng song sinh (Hồng sáng & Vàng nắng) vẽ SVG sắc nét -->
+          <div class="relative my-3">
+            <div class="w-28 h-28 rounded-full bg-white/15 backdrop-blur-sm border border-sunshine-200/60 flex items-center justify-center shadow-inner">
+              <svg class="w-24 h-24 drop-shadow-md" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Lá xanh mềm mại -->
+                <path d="M40 88 C28 78, 22 65, 32 54 C42 60, 46 72, 46 86 Z" fill="#8CD790" stroke="#4D9E63" stroke-width="1.5" />
+                <path d="M80 88 C92 78, 98 65, 88 54 C78 60, 74 72, 74 86 Z" fill="#78C97E" stroke="#4D9E63" stroke-width="1.5" />
+                <path d="M56 96 C54 80, 56 70, 60 62" stroke="#4D9E63" stroke-width="2.4" stroke-linecap="round" />
+                <path d="M64 96 C66 80, 66 70, 63 60" stroke="#4D9E63" stroke-width="2.4" stroke-linecap="round" />
+
+                <!-- Bông hoa hồng vàng nắng phía sau phải -->
+                <g transform="translate(18, -4)">
+                  <circle cx="58" cy="52" r="20" fill="#FFD95A" />
+                  <path d="M44 48 C48 34, 68 34, 72 48 C76 60, 62 72, 50 66 C40 60, 40 52, 44 48 Z" fill="#FFE885" />
+                  <path d="M50 50 C52 41, 65 41, 66 51 C67 59, 57 64, 51 59 C47 56, 48 52, 50 50 Z" fill="#FFC524" />
+                  <path d="M54 51 C56 46, 62 47, 62 52 C62 56, 56 58, 54 54" stroke="#FFF9D6" stroke-width="2.2" stroke-linecap="round" />
+                </g>
+
+                <!-- Bông hoa hồng hồng sáng nổi bật phía trước trái -->
+                <g transform="translate(-10, 4)">
+                  <circle cx="54" cy="54" r="23" fill="#FF4D94" />
+                  <path d="M36 52 C38 35, 68 33, 72 51 C75 66, 58 78, 43 70 C34 65, 34 57, 36 52 Z" fill="#FF85B8" />
+                  <path d="M43 52 C45 41, 63 40, 65 52 C66 62, 54 68, 46 63 C41 60, 42 55, 43 52 Z" fill="#FF5C9D" />
+                  <path d="M48 53 C49 47, 59 47, 59 53 C59 58, 52 60, 49 56" stroke="#FFE3EE" stroke-width="2.4" stroke-linecap="round" />
+                  <circle cx="54" cy="53" r="3.5" fill="#FF2E80" />
+                </g>
+
+                <!-- Ngôi sao nắng lấp lánh -->
+                <path d="M72 24 L74 29 L79 31 L74 33 L72 38 L70 33 L65 31 L70 29 Z" fill="#FFD147" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Tiêu đề bìa sách -->
+          <h1 class="font-display text-2xl sm:text-3xl font-bold gold-text leading-snug mb-7">
+            Gửi Cậu Một Chút Nắng
+          </h1>
+
+          <!-- Nút con dấu sáp vàng để mở sách (tự động bật nhạc piano êm ái) -->
+          <button
+            id="openBookBtn"
+            type="button"
+            class="wax-seal-btn px-8 py-3.5 rounded-full font-ui font-bold text-ink-primary text-sm sm:text-base flex items-center gap-2.5 cursor-pointer"
+          >
+            <svg class="w-5 h-5 text-rosebright-600" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+            <span>Mở Sách</span>
+          </button>
+        </div>
+
+        <!-- Bé Squishy mini thò mặt dễ thương ở góc bìa -->
+        <div
+          class="absolute -bottom-4 -right-3 w-16 h-16 squishy-float pointer-events-none drop-shadow-md"
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 32 L14 14 L30 22 Z" fill="#FFE0EC" stroke="#FF79B0" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M62 32 L66 14 L50 22 Z" fill="#FFE0EC" stroke="#FF79B0" stroke-width="2.5" stroke-linejoin="round" />
+            <ellipse cx="40" cy="46" rx="28" ry="23" fill="#FFF3F8" stroke="#FF79B0" stroke-width="2.5" />
+            <circle cx="30" cy="44" r="3.2" fill="#4A2B36" />
+            <circle cx="50" cy="44" r="3.2" fill="#4A2B36" />
+            <circle cx="31" cy="42.8" r="1" fill="#FFFFFF" />
+            <circle cx="51" cy="42.8" r="1" fill="#FFFFFF" />
+            <ellipse cx="23" cy="50" rx="4.5" ry="2.6" fill="#FF94BD" opacity="0.7" />
+            <ellipse cx="57" cy="50" rx="4.5" ry="2.6" fill="#FF94BD" opacity="0.7" />
+            <path d="M36 50 Q40 54 44 50" stroke="#4A2B36" stroke-width="2" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- =======================================================================
+       MÀN HÌNH 2: CUỐN SÁCH ĐÃ MỞ (NHẠC PIANO ÊM ÁI + THƯ + HOA HỒNG + SQUISHY)
+       ======================================================================= -->
+  <section
+    id="bookScene"
+    class="relative z-10 hidden opacity-0 transition-opacity duration-700 px-3 sm:px-6 pt-4 pb-16 max-w-6xl mx-auto"
+  >
+    <!-- Thanh phát nhạc nổi nhỏ gọn phía trên -->
+    <header class="sticky safe-top-sticky z-30 mb-6 flex justify-center">
+      <div
+        class="w-full max-w-3xl bg-white/90 backdrop-blur-md border border-rosebright-200/90 rounded-full px-3 sm:px-5 py-2 sm:py-2.5 shadow-lg shadow-rosebright-200/30 flex items-center gap-2 sm:gap-3"
+      >
+        <!-- Đĩa than mini xoay tròn màu hồng & vàng -->
+        <div
+          id="vinylDisc"
+          class="vinyl-spin paused shrink-0 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-rosebright-500 via-rosebright-400 to-sunshine-400 p-1 shadow-md flex items-center justify-center"
+        >
+          <div class="w-full h-full rounded-full bg-ink-primary/90 flex items-center justify-center border border-rosebright-200/40">
+            <div class="w-3.5 h-3.5 rounded-full bg-sunshine-300 border-2 border-white"></div>
+          </div>
+        </div>
+
+        <!-- Thông tin bài hát & thanh tiến trình -->
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <p id="musicTitle" class="text-xs sm:text-sm font-bold text-ink-primary truncate">
+              Dưới Những Cơn Mưa
+            </p>
+          </div>
+          <!-- Thanh tiến trình vòng lặp -->
+          <div class="mt-1.5 w-full h-1.5 rounded-full bg-rosebright-100 overflow-hidden">
+            <div
+              id="musicProgressBar"
+              class="h-full w-0 rounded-full bg-gradient-to-r from-rosebright-400 via-rosebright-300 to-sunshine-400 transition-all duration-300"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Các nút điều khiển nhạc & đóng sách -->
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <button
+            id="musicToggleBtn"
+            type="button"
+            title="Phát / Tạm dừng nhạc"
+            class="candy-btn w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-br from-rosebright-400 to-rosebright-500 text-white shadow flex items-center justify-center text-xs sm:text-sm font-bold"
+          >
+            ⏸
+          </button>
+          <button
+            id="musicReplaySegmentBtn"
+            type="button"
+            title="Nghe lại từ đầu đoạn điệp khúc"
+            class="candy-btn w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-sunshine-100 hover:bg-sunshine-200 border border-sunshine-300 text-amber-800 flex items-center justify-center text-xs font-bold"
+          >
+            ↺
+          </button>
+          <button
+            id="musicModeSwitchBtn"
+            type="button"
+            title="Đổi giữa Piano Êm Ái & YouTube (1:39 – 2:20)"
+            class="candy-btn w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-rosebright-50 hover:bg-rosebright-100 border border-rosebright-200 text-rosebright-600 flex items-center justify-center text-xs font-bold"
+          >
+            🎹
+          </button>
+          <button
+            id="backToCoverBtn"
+            type="button"
+            title="Đóng lại bìa sách"
+            class="candy-btn w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white hover:bg-rosebright-50 border border-rosebright-200 text-ink-secondary flex items-center justify-center text-xs font-bold"
+          >
+            📖
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================================
+         CUỐN SÁCH VĂN HỌC HAI TRANG (TRANG THƯ + TRANG HOA HỒNG & SQUISHY)
+         ===================================================================== -->
+    <div class="open-book-shell">
+      <div class="book-paper book-spine-shadow overflow-hidden">
+        <!-- Dải ruy-băng đánh dấu trang -->
+        <div class="silk-ribbon" aria-hidden="true"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2">
+          <!-- ===============================================================
+               TRANG THƯ CHÍNH (HIỆN ĐẦU TIÊN TRÊN ĐIỆN THOẠI, BÊN PHẢI DESKTOP)
+               =============================================================== -->
+          <div class="order-1 lg:order-2 p-6 sm:p-9 lg:p-11 flex flex-col justify-between relative">
+            <div>
+              <!-- Dòng đầu trang kiểu sách văn học -->
+              <div class="flex items-center justify-between border-b border-sunshine-300/60 pb-3 mb-7">
+                <span class="font-literary italic text-xs sm:text-sm text-ink-muted tracking-wide">
+                  Chương nhỏ dành riêng cho cậu
+                </span>
+                <span class="font-display text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rosebright-50 text-rosebright-600 border border-rosebright-200">
+                  Trang 01
+                </span>
+              </div>
+
+              <!-- Hoa văn ngăn nhẹ -->
+              <div class="text-center mb-6">
+                <span class="inline-flex items-center gap-2 text-rosebright-400 text-sm">
+                  <span>✿</span>
+                  <span class="font-display italic text-lg sm:text-xl text-ink-primary font-semibold">
+                    Chút ấm áp gửi cậu
+                  </span>
+                  <span>✿</span>
+                </span>
+              </div>
+
+              <!-- Nội dung bức thư: từng câu hiện ra một (nguyên văn từng chữ & dấu câu) -->
+              <div class="space-y-5 font-literary text-base sm:text-[1.12rem] leading-[1.9] text-ink-primary min-h-[270px]">
+                <!-- Câu 1 -->
+                <div id="sentence-0" class="sentence-block sentence-settled pl-4 pr-3 py-2.5 rounded-r-xl">
+                  <p id="sentence-text-0" class="m-0"></p>
+                </div>
+
+                <!-- Câu 2 -->
+                <div id="sentence-1" class="sentence-block sentence-settled pl-4 pr-3 py-2.5 rounded-r-xl">
+                  <p id="sentence-text-1" class="m-0"></p>
+                </div>
+
+                <!-- Câu 3 -->
+                <div id="sentence-2" class="sentence-block sentence-settled pl-4 pr-3 py-2.5 rounded-r-xl">
+                  <p id="sentence-text-2" class="m-0"></p>
+                </div>
+
+                <!-- Câu 4: Luv u !!! -->
+                <div id="sentence-3" class="sentence-block pt-3 text-right pr-2">
+                  <p id="sentence-text-3" class="luv-u-signature text-4xl sm:text-5xl font-bold m-0 inline-block"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               TRANG MINH HỌA HOA HỒNG & BÉ SQUISHY TƯƠNG TÁC
+               =============================================================== -->
+          <div
+            class="order-2 lg:order-1 p-6 sm:p-9 lg:p-11 border-t lg:border-t-0 lg:border-r border-dashed border-rosebright-200/80 flex flex-col justify-between gap-7 bg-gradient-to-b from-sunshine-50/45 via-transparent to-rosebright-50/45"
+          >
+            <!-- Tranh minh họa bó hoa hồng song sinh (Hồng sáng & Vàng nắng) -->
+            <div class="relative rounded-2xl bg-gradient-to-br from-rosebright-50/85 via-white/90 to-sunshine-50/90 border border-rosebright-100 p-4 shadow-inner">
+              <div class="flex items-center gap-4">
+                <div class="shrink-0 w-28 h-28 sm:w-32 sm:h-32">
+                  <svg class="w-full h-full drop-shadow-sm" viewBox="0 0 150 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ánh nắng vòng tròn phía sau -->
+                    <circle cx="75" cy="70" r="52" fill="url(#sunHalo)" opacity="0.65" />
+                    <defs>
+                      <radialGradient id="sunHalo" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(75 70) rotate(90) scale(52)">
+                        <stop stop-color="#FFE787" />
+                        <stop offset="1" stop-color="#FFE787" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+
+                    <!-- Giấy gói bó hoa pastel -->
+                    <path d="M46 95 L75 142 L104 95 Z" fill="#FFE4EF" stroke="#FF94BD" stroke-width="2" />
+                    <path d="M58 98 L75 138 L92 98" fill="#FFF7CC" opacity="0.85" />
+                    <!-- Nơ ruy-băng vàng -->
+                    <path d="M62 112 Q75 104 88 112 Q75 120 62 112 Z" fill="#FFD038" stroke="#E89F00" stroke-width="1.5" />
+                    <circle cx="75" cy="112" r="4" fill="#FF5C9D" />
+
+                    <!-- Lá hồng -->
+                    <ellipse cx="44" cy="80" rx="14" ry="8" transform="rotate(-30 44 80)" fill="#8AD68E" />
+                    <ellipse cx="106" cy="80" rx="14" ry="8" transform="rotate(30 106 80)" fill="#77C87D" />
+                    <ellipse cx="75" cy="40" rx="9" ry="14" fill="#8AD68E" />
+
+                    <!-- Hoa hồng vàng bên phải -->
+                    <g transform="translate(88, 66)">
+                      <circle r="21" fill="#FFD147" />
+                      <path d="M-14 -4 C-10 -16, 12 -16, 15 -2 C17 11, 4 19, -8 13 C-16 9, -16 1, -14 -4 Z" fill="#FFE680" />
+                      <path d="M-8 -2 C-6 -10, 7 -10, 8 -1 C9 6, 0 11, -6 6" fill="#F9B800" />
+                      <path d="M-4 -1 C-2 -6, 4 -5, 4 0 C4 4, -2 5, -4 2" stroke="#FFFDF0" stroke-width="2" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Hoa hồng hồng sáng bên trái -->
+                    <g transform="translate(56, 68)">
+                      <circle r="23" fill="#FF4D94" />
+                      <path d="M-16 -3 C-12 -17, 13 -18, 17 -3 C20 12, 4 21, -9 14 C-18 10, -18 2, -16 -3 Z" fill="#FF85B8" />
+                      <path d="M-9 -2 C-7 -11, 8 -11, 9 -1 C10 7, 0 12, -7 7" fill="#FF5C9D" />
+                      <path d="M-4 -1 C-2 -6, 5 -5, 4 0 C4 4, -2 6, -4 2" stroke="#FFE6F0" stroke-width="2.2" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Nụ hoa hồng nhỏ ở đỉnh -->
+                    <g transform="translate(75, 44)">
+                      <circle r="13" fill="#FF6DA8" />
+                      <path d="M-8 0 C-6 -9, 7 -9, 8 0 C9 6, 1 10, -5 6" fill="#FFB2D1" />
+                    </g>
+
+                    <!-- Tia nắng lấp lánh -->
+                    <path d="M26 38 L28 43 L33 45 L28 47 L26 52 L24 47 L19 45 L24 43 Z" fill="#FFCF38" />
+                    <path d="M124 34 L125.5 38 L130 39.5 L125.5 41 L124 45 L122.5 41 L118 39.5 L122.5 38 Z" fill="#FF5C9D" />
+                  </svg>
+                </div>
+
+                <div class="flex-1 min-w-0">
+                  <p class="font-display font-bold text-base sm:text-lg text-ink-primary leading-snug">
+                    Bó Hoa Hồng Tặng Cậu 🌹
+                  </p>
+                  <p class="font-literary italic text-xs sm:text-sm text-ink-secondary mt-1.5 leading-relaxed">
+                    “Có sắc hồng sáng cậu thích và sắc vàng nắng dịu dàng để xua đi cơn mệt mỏi hôm nay.”
+                  </p>
+                  <button
+                    id="bloomRosesBtn"
+                    type="button"
+                    class="candy-btn mt-3 px-4 py-2 rounded-full bg-gradient-to-r from-rosebright-400 via-rosebright-500 to-sunshine-400 text-white text-xs font-bold shadow-md cursor-pointer"
+                  >
+                    💐 Mở hoa
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ===============================================================
+                 KHU VỰC BÉ SQUISHY ĐÀN HỒI CHẬM TĂNG (SLOW-RISING SQUISHY)
+                 =============================================================== -->
+            <div class="rounded-2xl bg-white/90 border-2 border-rosebright-100 p-4 sm:p-5 shadow-sm flex flex-col items-center text-center relative">
+              <div class="w-full flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-rosebright-500 flex items-center gap-1">
+                  <span>🍡</span> Góc Bóp Squishy Xả Mệt
+                </span>
+                <span
+                  id="squishCounterBadge"
+                  class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-sunshine-100 text-amber-800 border border-sunshine-300"
+                >
+                  Đã bóp: 0 lần
+                </span>
+              </div>
+
+              <!-- Bong bóng lời động viên của bé Squishy -->
+              <div
+                id="squishSpeechBubble"
+                class="speech-pop mb-3 px-4 py-2 rounded-2xl bg-gradient-to-r from-rosebright-50 to-sunshine-50 border border-rosebright-200 text-xs sm:text-sm font-semibold text-ink-primary max-w-xs"
+              >
+                Nhấn giữ để bóp tớ thật mềm nhé, mau hạ sốt nào! 💗
+              </div>
+
+              <!-- Bé Squishy có vật lý đàn hồi chậm tăng -->
+              <div class="relative w-44 h-40 flex items-center justify-center my-1">
+                <div
+                  id="squishyHitArea"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Nhấn giữ để bóp bé Squishy"
+                  class="squishy-body w-40 h-36 flex items-center justify-center"
+                >
+                  <!-- SVG Squishy sẽ được đổi linh hoạt giữa 3 mẫu cực dễ thương -->
+                  <div id="squishySvgWrap" class="w-full h-full flex items-center justify-center"></div>
+                </div>
+              </div>
+
+              <!-- Chọn 3 mẫu Squishy yêu thích -->
+              <div class="flex flex-wrap items-center justify-center gap-2 mt-2">
+                <button
+                  type="button"
+                  data-squishy="cat"
+                  class="squishy-choice candy-btn px-3 py-1.5 rounded-full text-xs font-bold border bg-rosebright-500 text-white border-rosebright-500 shadow-sm cursor-pointer"
+                >
+                  🐱 Mèo Dâu Hồng
+                </button>
+                <button
+                  type="button"
+                  data-squishy="peach"
+                  class="squishy-choice candy-btn px-3 py-1.5 rounded-full text-xs font-bold border bg-rosebright-50 text-ink-primary border-rosebright-200 cursor-pointer"
+                >
+                  🍑 Đào Má Phính
+                </button>
+                <button
+                  type="button"
+                  data-squishy="bunny"
+                  class="squishy-choice candy-btn px-3 py-1.5 rounded-full text-xs font-bold border bg-sunshine-50 text-ink-primary border-sunshine-300 cursor-pointer"
+                >
+                  🐰 Thỏ Bơ Vàng
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         PHIẾU CHĂM SÓC NHỎ XINH (ĂN MẤY BỮA, UỐNG THUỐC, UỐNG NƯỚC & CÁI ÔM)
+         ===================================================================== -->
+    <div class="mt-7 bg-white/88 backdrop-blur-md border border-rosebright-200/90 rounded-3xl p-5 sm:p-7 shadow-xl shadow-rosebright-100/50">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-rosebright-100">
+        <div>
+          <h2 class="font-display font-bold text-lg sm:text-xl text-ink-primary flex items-center gap-2">
+            <span>☀️</span> Phiếu Chăm Sóc Nhỏ Cho Cậu Hôm Nay
+          </h2>
+          <p class="text-xs sm:text-sm text-ink-secondary mt-0.5">
+            Đánh dấu từng điều nhỏ để mau khỏe còn đi chơi cùng tớ nhé!
+          </p>
+        </div>
+        <button
+          id="warmHugBtn"
+          type="button"
+          class="candy-btn self-start sm:self-auto px-4 py-2.5 rounded-full bg-gradient-to-r from-rosebright-400 via-rosebright-500 to-sunshine-400 text-white text-xs sm:text-sm font-bold shadow-md cursor-pointer"
+        >
+          🤗 Nhận 1 cái ôm ấm áp
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+        <!-- Mục 1: Cậu hôm nay ăn mấy bữa rồi? -->
+        <div class="rounded-2xl bg-rosebright-50/75 border border-rosebright-100 p-4">
+          <p class="text-xs font-bold uppercase tracking-wide text-rosebright-600 mb-2">
+            🍲 Hôm nay cậu ăn mấy bữa rồi?
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-meal="0"
+              class="meal-btn candy-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-rosebright-200 text-ink-primary cursor-pointer"
+            >
+              Chưa ăn 😢
+            </button>
+            <button
+              type="button"
+              data-meal="1"
+              class="meal-btn candy-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-rosebright-200 text-ink-primary cursor-pointer"
+            >
+              1 bữa
+            </button>
+            <button
+              type="button"
+              data-meal="2"
+              class="meal-btn candy-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-rosebright-200 text-ink-primary cursor-pointer"
+            >
+              2 bữa
+            </button>
+            <button
+              type="button"
+              data-meal="3"
+              class="meal-btn candy-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-rosebright-200 text-ink-primary cursor-pointer"
+            >
+              Đủ 3 bữa ✨
+            </button>
+          </div>
+          <p id="mealReply" class="text-xs text-ink-secondary mt-2.5 italic">
+            Dù hơi đắng miệng nhưng ăn chút cháo ấm hoặc sữa cho lại sức cậu nhé!
+          </p>
+        </div>
+
+        <!-- Mục 2: Uống thuốc đầy đủ -->
+        <div class="rounded-2xl bg-sunshine-50/85 border border-sunshine-200 p-4 flex flex-col justify-between">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wide text-amber-700 mb-2">
+              💊 Nhớ uống thuốc đầy đủ nhé
+            </p>
+            <p id="medReply" class="text-xs text-ink-secondary leading-relaxed">
+              Uống thuốc đúng giờ để cơn sốt cao ngoan ngoãn hạ xuống thật nhanh nào.
+            </p>
+          </div>
+          <button
+            id="medCheckBtn"
+            type="button"
+            class="candy-btn mt-3 w-full py-2 px-3 rounded-xl bg-white hover:bg-sunshine-100 border border-sunshine-300 text-xs font-bold text-ink-primary flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span id="medIcon">⬜</span>
+            <span id="medBtnLabel">Đánh dấu: Tớ đã uống thuốc rồi!</span>
+          </button>
+        </div>
+
+        <!-- Mục 3: Uống nhiều nước ấm -->
+        <div class="rounded-2xl bg-gradient-to-br from-rosebright-50/70 to-sunshine-50/80 border border-rosebright-100 p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <p class="text-xs font-bold uppercase tracking-wide text-rosebright-600">
+                💧 Uống nhiều nước ấm nhé
+              </p>
+              <span id="waterCountLabel" class="text-xs font-bold text-amber-800 bg-sunshine-100 px-2 py-0.5 rounded-full">
+                0 / 6 cốc
+              </span>
+            </div>
+            <div id="waterCupsRow" class="flex items-center gap-1.5 my-2 text-lg">
+              <span class="opacity-30">🥛</span>
+              <span class="opacity-30">🥛</span>
+              <span class="opacity-30">🥛</span>
+              <span class="opacity-30">🥛</span>
+              <span class="opacity-30">🥛</span>
+              <span class="opacity-30">🥛</span>
+            </div>
+          </div>
+          <button
+            id="addWaterBtn"
+            type="button"
+            class="candy-btn mt-2 w-full py-2 px-3 rounded-xl bg-gradient-to-r from-rosebright-400 to-rosebright-500 text-white text-xs font-bold shadow-sm cursor-pointer"
+          >
+            + Vừa uống thêm 1 cốc nước ấm 💧
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       HỘP HIỂN THỊ NGUYÊN BÓ HOA HỒNG LỚN NỞ RỘ (HỒNG SÁNG & VÀNG NẮNG)
+       ======================================================================= -->
+  <div
+    id="bouquetModal"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Bó hoa hồng tặng cậu"
+    class="fixed inset-0 z-50 hidden opacity-0 items-center justify-center bg-ink-primary/45 backdrop-blur-md overflow-y-auto"
+  >
+    <div
+      class="bouquet-card relative w-full max-w-md my-auto rounded-3xl bg-gradient-to-b from-white via-rosebright-50/90 to-sunshine-50/95 border-2 border-rosebright-200/90 shadow-2xl px-5 py-6 sm:px-7 sm:py-7 text-center overflow-hidden"
+    >
+      <!-- Nút đóng góc trên phải -->
+      <button
+        id="closeBouquetBtn"
+        type="button"
+        aria-label="Đóng bó hoa"
+        class="candy-btn absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white/90 hover:bg-rosebright-100 border border-rosebright-200 text-ink-secondary font-bold text-base flex items-center justify-center shadow-sm cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <!-- Sân khấu bó hoa hồng lớn 11 bông nở rộ -->
+      <div class="relative mx-auto w-full max-w-[310px] sm:max-w-[340px] -mt-2">
+        <svg
+          class="w-full h-auto bouquet-sway drop-shadow-xl"
+          viewBox="0 0 360 400"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <!-- Hào quang nắng vàng & hồng pastel phía sau bó hoa -->
+            <radialGradient id="grandHalo" cx="50%" cy="44%" r="48%">
+              <stop offset="0%" stop-color="#FFE885" stop-opacity="0.88" />
+              <stop offset="55%" stop-color="#FFC7DE" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#FFE885" stop-opacity="0" />
+            </radialGradient>
+
+            <!-- Giấy gói Hàn Quốc tông hồng pastel & kem -->
+            <linearGradient id="wrapBackPink" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFD4E6" />
+              <stop offset="100%" stop-color="#FFA3C8" />
+            </linearGradient>
+            <linearGradient id="wrapCream" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFDF7" />
+              <stop offset="100%" stop-color="#FBEAD2" />
+            </linearGradient>
+            <linearGradient id="wrapFrontLeft" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFE6F0" />
+              <stop offset="100%" stop-color="#FF9CC4" />
+            </linearGradient>
+            <linearGradient id="wrapFrontRight" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFF5C4" />
+              <stop offset="100%" stop-color="#FFD873" />
+            </linearGradient>
+            <linearGradient id="ribbonGoldPink" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FF5C9D" />
+              <stop offset="65%" stop-color="#F43683" />
+              <stop offset="100%" stop-color="#FFD038" />
+            </linearGradient>
+
+            <!-- Mẫu 3 loại bông hoa hồng nhiều lớp tinh xảo (tâm đặt tại 0,0 để nở đều mọi trình duyệt) -->
+            <g id="roseBrightPink">
+              <circle cx="0" cy="0" r="29" fill="#FF4791" />
+              <path d="M-24 -8 C-26 -28, 6 -34, 22 -18 C34 -4, 28 24, 6 28 C-16 32, -32 14, -24 -8 Z" fill="#FF6DA8" />
+              <path d="M-20 4 C-26 -14, -6 -28, 12 -22 C26 -16, 28 6, 14 20 C0 30, -16 20, -20 4 Z" fill="#FF8EC0" />
+              <path d="M-14 -4 C-16 -18, 6 -22, 16 -10 C22 2, 12 18, -2 16 C-14 14, -18 4, -14 -4 Z" fill="#FF4D94" />
+              <path d="M-10 0 C-10 -12, 8 -14, 12 -2 C14 8, 2 14, -6 8 C-11 5, -11 2, -10 0 Z" fill="#FF9AC7" />
+              <path d="M-6 -1 C-5 -8, 6 -8, 7 0 C8 6, -1 9, -5 4" stroke="#FFE6F1" stroke-width="2.3" stroke-linecap="round" fill="none" />
+              <circle cx="0" cy="0" r="4.2" fill="#E61E6E" />
+            </g>
+
+            <g id="roseSunnyYellow">
+              <circle cx="0" cy="0" r="28" fill="#F5B200" />
+              <path d="M-23 -8 C-25 -27, 6 -33, 21 -17 C33 -4, 27 23, 5 27 C-15 31, -31 13, -23 -8 Z" fill="#FFCC33" />
+              <path d="M-19 4 C-25 -13, -5 -27, 11 -21 C25 -15, 27 6, 13 19 C0 29, -15 19, -19 4 Z" fill="#FFE27A" />
+              <path d="M-13 -4 C-15 -17, 6 -21, 15 -9 C21 2, 11 17, -2 15 C-13 13, -17 4, -13 -4 Z" fill="#FFC41F" />
+              <path d="M-9 0 C-9 -11, 7 -13, 11 -2 C13 8, 2 13, -5 8 C-10 5, -10 2, -9 0 Z" fill="#FFEC9E" />
+              <path d="M-5 -1 C-4 -8, 6 -8, 7 0 C7 6, -1 8, -4 4" stroke="#FFFDF0" stroke-width="2.3" stroke-linecap="round" fill="none" />
+              <circle cx="0" cy="0" r="4" fill="#E69500" />
+            </g>
+
+            <g id="roseSoftBlush">
+              <circle cx="0" cy="0" r="27" fill="#FF73AD" />
+              <path d="M-22 -7 C-24 -26, 6 -31, 20 -16 C31 -4, 26 22, 5 26 C-15 29, -29 12, -22 -7 Z" fill="#FFA6CC" />
+              <path d="M-18 4 C-24 -12, -5 -26, 11 -20 C24 -14, 26 6, 12 18 C0 27, -14 18, -18 4 Z" fill="#FFD1E5" />
+              <path d="M-13 -3 C-14 -16, 5 -20, 14 -9 C20 2, 11 16, -2 14 C-12 12, -16 4, -13 -3 Z" fill="#FF85B8" />
+              <path d="M-5 -1 C-4 -7, 5 -7, 6 0 C7 5, -1 8, -4 4" stroke="#FFF5F9" stroke-width="2.2" stroke-linecap="round" fill="none" />
+              <circle cx="0" cy="0" r="3.8" fill="#FF4D94" />
+            </g>
+          </defs>
+
+          <!-- Hào quang ánh nắng -->
+          <circle cx="180" cy="175" r="152" fill="url(#grandHalo)" />
+
+          <!-- Toàn bộ giấy gói & lá nền -->
+          <g class="bouquet-wrap-rise">
+            <!-- Giấy gói lớp sau xoè rộng kiểu Hàn Quốc -->
+            <path d="M180 342 L58 148 Q74 88 128 74 L180 120 L232 74 Q286 88 302 148 Z" fill="url(#wrapBackPink)" stroke="#FF7FB5" stroke-width="2" />
+            <path d="M180 338 L82 126 Q116 64 180 62 Q244 64 278 126 Z" fill="url(#wrapCream)" stroke="#F6D59D" stroke-width="1.8" />
+            <!-- Nếp gấp trang trí phía trên giấy gói -->
+            <path d="M126 78 L164 172" stroke="#F8DCE7" stroke-width="2" opacity="0.8" />
+            <path d="M234 78 L196 172" stroke="#F8DCE7" stroke-width="2" opacity="0.8" />
+
+            <!-- Cành và lá xanh ôm quanh bó hoa -->
+            <g fill="#6DC476" stroke="#469658" stroke-width="1.6">
+              <ellipse cx="96" cy="126" rx="26" ry="12" transform="rotate(-48 96 126)" />
+              <ellipse cx="264" cy="126" rx="26" ry="12" transform="rotate(48 264 126)" />
+              <ellipse cx="76" cy="176" rx="27" ry="12" transform="rotate(-24 76 176)" />
+              <ellipse cx="284" cy="176" rx="27" ry="12" transform="rotate(24 284 176)" />
+              <ellipse cx="96" cy="222" rx="24" ry="11" transform="rotate(14 96 222)" />
+              <ellipse cx="264" cy="222" rx="24" ry="11" transform="rotate(-14 264 222)" />
+              <ellipse cx="146" cy="86" rx="22" ry="10" transform="rotate(-70 146 86)" fill="#85D68D" />
+              <ellipse cx="214" cy="86" rx="22" ry="10" transform="rotate(70 214 86)" fill="#85D68D" />
+            </g>
+
+            <!-- Cành hoa nhỏ lộ ở chân bó -->
+            <path d="M170 302 L162 374" stroke="#4D9E63" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M180 302 L180 380" stroke="#3F8A54" stroke-width="5" stroke-linecap="round" />
+            <path d="M190 302 L198 374" stroke="#4D9E63" stroke-width="4.5" stroke-linecap="round" />
+          </g>
+
+          <!-- =============================================================
+               11 BÔNG HOA HỒNG NỞ BUNG LẦN LƯỢT THÀNH NGUYÊN BÓ RỰC RỠ
+               ============================================================= -->
+          <!-- Hàng vòng ngoài -->
+          <g transform="translate(180, 108) scale(0.95)">
+            <g class="rose-bloom" style="--bloom-delay: 0.12s;"><use href="#roseBrightPink" /></g>
+          </g>
+          <g transform="translate(128, 126) scale(0.9)">
+            <g class="rose-bloom" style="--bloom-delay: 0.18s;"><use href="#roseSunnyYellow" /></g>
+          </g>
+          <g transform="translate(232, 126) scale(0.9)">
+            <g class="rose-bloom" style="--bloom-delay: 0.22s;"><use href="#roseSunnyYellow" /></g>
+          </g>
+          <g transform="translate(98, 174) scale(0.88)">
+            <g class="rose-bloom" style="--bloom-delay: 0.26s;"><use href="#roseSoftBlush" /></g>
+          </g>
+          <g transform="translate(262, 174) scale(0.88)">
+            <g class="rose-bloom" style="--bloom-delay: 0.30s;"><use href="#roseSoftBlush" /></g>
+          </g>
+
+          <!-- Hàng giữa căng tròn -->
+          <g transform="translate(138, 172) scale(1.04)">
+            <g class="rose-bloom" style="--bloom-delay: 0.34s;"><use href="#roseBrightPink" /></g>
+          </g>
+          <g transform="translate(222, 172) scale(1.04)">
+            <g class="rose-bloom" style="--bloom-delay: 0.38s;"><use href="#roseSunnyYellow" /></g>
+          </g>
+          <g transform="translate(124, 218) scale(0.92)">
+            <g class="rose-bloom" style="--bloom-delay: 0.42s;"><use href="#roseSunnyYellow" /></g>
+          </g>
+          <g transform="translate(236, 218) scale(0.92)">
+            <g class="rose-bloom" style="--bloom-delay: 0.46s;"><use href="#roseBrightPink" /></g>
+          </g>
+
+          <!-- Hai bông hoa hồng tâm điểm nổi bật nhất phía trước -->
+          <g transform="translate(180, 156) scale(1.18)">
+            <g class="rose-bloom" style="--bloom-delay: 0.52s;"><use href="#roseBrightPink" /></g>
+          </g>
+          <g transform="translate(180, 214) scale(1.02)">
+            <g class="rose-bloom" style="--bloom-delay: 0.58s;"><use href="#roseSoftBlush" /></g>
+          </g>
+
+          <!-- Hoa bi trắng nhỏ xinh điểm xuyết giữa các bông hồng -->
+          <g class="bouquet-wrap-rise" fill="#FFFFFF" opacity="0.95">
+            <circle cx="156" cy="126" r="3.4" />
+            <circle cx="163" cy="121" r="2.5" />
+            <circle cx="204" cy="124" r="3.4" />
+            <circle cx="198" cy="118" r="2.4" />
+            <circle cx="114" cy="150" r="3.2" />
+            <circle cx="246" cy="150" r="3.2" />
+            <circle cx="104" cy="202" r="3" />
+            <circle cx="256" cy="202" r="3" />
+            <circle cx="154" cy="200" r="3.4" />
+            <circle cx="206" cy="200" r="3.4" />
+            <circle cx="180" cy="188" r="3.2" />
+          </g>
+
+          <!-- Giấy gói gấp chéo phía trước + Nơ lụa hồng vàng mềm mại -->
+          <g class="bouquet-wrap-rise">
+            <!-- Vạt giấy gói trước bên trái -->
+            <path d="M84 212 Q128 248 180 292 L152 368 Q118 320 84 212 Z" fill="url(#wrapFrontLeft)" stroke="#FF7FB5" stroke-width="2" />
+            <!-- Vạt giấy gói trước bên phải -->
+            <path d="M276 212 Q232 248 180 292 L208 368 Q242 320 276 212 Z" fill="url(#wrapFrontRight)" stroke="#F5B800" stroke-width="2" />
+            <!-- Cổ giấy kem ôm gọn thân bó hoa -->
+            <path d="M120 236 Q180 272 240 236 L194 310 L166 310 Z" fill="#FFFDF8" stroke="#FFD0E3" stroke-width="1.8" opacity="0.92" />
+
+            <!-- Hai dải đuôi nơ ruy-băng buông mềm -->
+            <path d="M174 298 C156 324, 146 346, 134 374 C146 370, 154 374, 160 364 C168 344, 174 322, 180 302 Z" fill="#FF5C9D" stroke="#DB1F6B" stroke-width="1.4" />
+            <path d="M186 298 C204 324, 214 346, 226 374 C214 370, 206 374, 200 364 C192 344, 186 322, 180 302 Z" fill="#FFD038" stroke="#D99B00" stroke-width="1.4" />
+
+            <!-- Hai cánh nơ phồng nổi bật -->
+            <path d="M176 292 C142 268, 122 288, 136 308 C148 322, 170 308, 178 298 Z" fill="url(#ribbonGoldPink)" stroke="#DB1F6B" stroke-width="1.5" />
+            <path d="M184 292 C218 268, 238 288, 224 308 C212 322, 190 308, 182 298 Z" fill="url(#ribbonGoldPink)" stroke="#DB1F6B" stroke-width="1.5" />
+            <!-- Nút thắt nơ trung tâm -->
+            <rect x="171" y="284" width="18" height="18" rx="7" fill="#FFD859" stroke="#DB1F6B" stroke-width="1.8" />
+          </g>
+
+          <!-- Những ngôi sao nắng lấp lánh quanh bó hoa -->
+          <g class="bouquet-sparkle">
+            <path d="M62 84 L65 92 L73 95 L65 98 L62 106 L59 98 L51 95 L59 92 Z" fill="#FFD038" />
+            <path d="M300 88 L302.5 95 L309.5 97.5 L302.5 100 L300 107 L297.5 100 L290.5 97.5 L297.5 95 Z" fill="#FF5C9D" />
+            <path d="M52 248 L54 253 L59 255 L54 257 L52 262 L50 257 L45 255 L50 253 Z" fill="#FF79B0" />
+            <path d="M312 240 L314.5 246 L320.5 248.5 L314.5 251 L312 257 L309.5 251 L303.5 248.5 L309.5 246 Z" fill="#FFD038" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Lời chúc kèm bó hoa -->
+      <p class="font-literary italic text-xs sm:text-sm text-ink-secondary -mt-1 leading-relaxed max-w-sm mx-auto">
+        “Gửi cậu cả một bó hoa hồng rực rỡ sắc hồng sáng và vàng nắng — mong cậu mau hết sốt, lúc nào cũng thật tươi tắn nhé!”
+      </p>
+
+      <div class="mt-5 flex justify-center">
+        <button
+          id="hugBouquetBtn"
+          type="button"
+          class="candy-btn px-6 py-2.5 rounded-full bg-gradient-to-r from-rosebright-400 via-rosebright-500 to-sunshine-400 text-white text-sm font-bold shadow-lg cursor-pointer"
+        >
+          💗 Ôm bó hoa vào lòng
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       JAVASCRIPT HOÀN CHỈNH: CÁNH HOA RƠI + PIANO "DƯỚI NHỮNG CƠN MƯA" +
+       YOUTUBE 1:39-2:20 + HIỆN TỪNG CÂU + SQUISHY ĐÀN HỒI CHẬM TĂNG
+       ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         0. HẰNG SỐ NỘI DUNG & ĐOẠN NHẠC YOUTUBE (1:39 -> 2:20)
+         ===================================================================== */
+      const YT_VIDEO_ID = 'TfDHpsZQYeE';
+      const YT_START_SEC = 99; // 1:39
+      const YT_END_SEC = 140; // 2:20
+      const YT_SEGMENT_DURATION = YT_END_SEC - YT_START_SEC; // 41 giây
+
+      // Giữ chính xác từng câu, từng chữ và dấu câu theo yêu cầu
+      const LETTER_SENTENCES = [
+        'Cậu à, biết cậu bị sốt cao, tớ lo lắm.',
+        'Cậu hôm nay ăn mấy bữa rồi, tuy hơi đắng miệng, nhưng hãy cố ăn nhé để còn mau khỏe, còn đi làm và đi chơi với tớ nữa chứ.',
+        'Nhớ uống thuốc đầy đủ và uống nhiều nước vào nhé.',
+        'Luv u !!!',
+      ];
+
+      /* =====================================================================
+         1. THÔNG BÁO TOAST MỀM MẠI (KHÔNG DÙNG ALERT)
+         ===================================================================== */
+      let toastTimer = null;
+      function showToast(icon, text) {
+        const box = document.getElementById('toastBox');
+        const iconEl = document.getElementById('toastIcon');
+        const textEl = document.getElementById('toastText');
+        if (!box || !iconEl || !textEl) return;
+
+        iconEl.textContent = icon;
+        textEl.textContent = text;
+        box.classList.remove('opacity-0', '-translate-y-3');
+        box.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          box.classList.remove('opacity-100', 'translate-y-0');
+          box.classList.add('opacity-0', '-translate-y-3');
+        }, 2900);
+      }
+
+      /* =====================================================================
+         2. HỆ THỐNG ÂM THANH TƯƠNG TÁC & PIANO BALLAD ÊM ÁI ("DƯỚI NHỮNG CƠN MƯA")
+         ===================================================================== */
+      const SoundEngine = (() => {
+        let ctx = null;
+        let masterGain = null;
+        let reverbNode = null;
+        let dryBus = null;
+        let wetBus = null;
+        let isUnlockedIOS = false;
+
+        // Trạng thái bộ phát Piano điệp khúc "Dưới Những Cơn Mưa" (hạ tone trầm ấm & êm nhẹ)
+        let isPianoPlaying = false;
+        let schedulerTimer = null;
+        let songStartAudioTime = 0;
+        let loopCount = 0;
+        let scheduledUpToBeat = -1;
+
+        const BPM = 82;
+        const SEC_PER_BEAT = 60 / BPM;
+        const TOTAL_LOOP_BEATS = 68; // 16 ô nhịp điệp khúc + hơi thở lắng đọng cuối câu
+        const PIANO_TRANSPOSE_SEMITONES = -3; // Hạ tone xuống 1.5 cung cho trầm ấm, dễ chịu trên loa điện thoại
+
+        // Chuyển tên nốt nhạc (VD: 'F#5', 'B4') sang tần số chuẩn (Hz) có áp dụng hạ tone
+        function noteToFreq(note) {
+          const map = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+          const m = /^([A-G])(#|b)?(\d)$/.exec(note);
+          if (!m) return 0;
+          const semi = map[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0);
+          const oct = parseInt(m[3], 10);
+          const midi = (oct + 1) * 12 + semi + PIANO_TRANSPOSE_SEMITONES;
+          return 440 * Math.pow(2, (midi - 69) / 12);
+        }
+
+        // Xây dựng bản nhạc Piano 2 tay êm ái (Giai điệu tay phải + Hợp âm rải Ballad tay trái)
+        // Điệp khúc "Dưới Những Cơn Mưa" — Mr. Siro (giọng gốc Si thứ - Bm)
+        const PIANO_SCORE = (() => {
+          const events = [];
+
+          const addMelody = (beat, note, dur, vel = 0.72, harmonyNote = null) => {
+            events.push({ beat, note, dur, vel, isBass: false });
+            if (harmonyNote) {
+              events.push({
+                beat: beat + 0.018,
+                note: harmonyNote,
+                dur: dur * 0.92,
+                vel: vel * 0.5,
+                isBass: false,
+              });
+            }
+          };
+
+          // Rải hợp âm tay trái mềm mại kiểu Piano Ballad (8 nốt móc đơn / 1 ô nhịp 4 phách)
+          const addArpBar = (barStartBeat, pattern, vel = 0.44) => {
+            pattern.forEach((n, idx) => {
+              if (!n) return;
+              const isRoot = idx === 0;
+              events.push({
+                beat: barStartBeat + idx * 0.5,
+                note: n,
+                dur: isRoot ? 3.8 : 2.1,
+                vel: isRoot ? vel * 1.15 : vel * (0.82 + (idx % 2) * 0.1),
+                isBass: isRoot || idx === 1,
+              });
+            });
+          };
+
+          // Hợp âm mở đầu thật êm ngay khi vừa lật trang sách (Bar 0: Bm9 nhẹ)
+          events.push({ beat: 0.0, note: 'B2', dur: 3.4, vel: 0.4, isBass: true });
+          events.push({ beat: 0.25, note: 'F#3', dur: 2.8, vel: 0.34, isBass: true });
+          events.push({ beat: 0.5, note: 'B3', dur: 2.5, vel: 0.34, isBass: false });
+          events.push({ beat: 0.75, note: 'D4', dur: 2.4, vel: 0.36, isBass: false });
+
+          // --- ĐOẠN 1: "Nếu đang yêu nhau chỉ cần nhìn mưa sẽ nhớ nhau hơn?" ---
+          addMelody(1.5, 'F#5', 0.65, 0.68);
+          addMelody(2.0, 'E5', 0.65, 0.66);
+          addMelody(2.5, 'D5', 0.65, 0.68);
+          addMelody(3.0, 'C#5', 0.65, 0.66);
+          addMelody(3.5, 'B4', 0.65, 0.7);
+
+          // Bar 1 (4.0): Gmaj7
+          addArpBar(4.0, ['G2', 'D3', 'G3', 'A3', 'B3', 'A3', 'G3', 'D3'], 0.44);
+          addMelody(4.0, 'B4', 1.65, 0.76, 'G4');
+          addMelody(5.5, 'F#4', 0.6, 0.6);
+          addMelody(6.0, 'B4', 1.1, 0.72);
+          addMelody(7.0, 'F#5', 1.1, 0.78, 'D5');
+
+          // Bar 2 (8.0): A
+          addArpBar(8.0, ['A2', 'E3', 'A3', 'B3', 'C#4', 'B3', 'A3', 'E3'], 0.43);
+          addMelody(8.0, 'F#5', 0.85, 0.78, 'C#5');
+          addMelody(8.75, 'E5', 0.4, 0.68);
+          addMelody(9.0, 'E5', 1.2, 0.72, 'C#5');
+          addMelody(10.0, 'E5', 0.6, 0.66);
+          addMelody(10.5, 'D5', 0.6, 0.66);
+          addMelody(11.0, 'C#5', 0.6, 0.66);
+          addMelody(11.5, 'B4', 0.6, 0.68);
+
+          // Bar 3 (12.0): F#m7
+          addArpBar(12.0, ['F#2', 'C#3', 'F#3', 'A3', 'C#4', 'A3', 'F#3', 'C#3'], 0.43);
+          addMelody(12.0, 'B4', 0.6, 0.72, 'F#4');
+          addMelody(12.5, 'A4', 0.6, 0.68);
+          addMelody(13.0, 'A4', 1.15, 0.72, 'F#4');
+          addMelody(14.0, 'F#4', 0.6, 0.6);
+          addMelody(14.5, 'A4', 0.6, 0.66);
+          addMelody(15.0, 'E5', 1.1, 0.76, 'C#5');
+
+          // Bar 4 (16.0): Bm7
+          addArpBar(16.0, ['B2', 'F#3', 'B3', 'C#4', 'D4', 'C#4', 'B3', 'F#3'], 0.44);
+          addMelody(16.0, 'E5', 0.85, 0.76, 'B4');
+          addMelody(16.75, 'D5', 0.4, 0.68);
+          addMelody(17.0, 'D5', 2.2, 0.74, 'B4');
+          addMelody(19.5, 'D5', 0.6, 0.66);
+
+          // Bar 5 (20.0): Gmaj7
+          addArpBar(20.0, ['G2', 'D3', 'G3', 'A3', 'B3', 'A3', 'G3', 'D3'], 0.43);
+          addMelody(20.0, 'C#5', 0.6, 0.7, 'G4');
+          addMelody(20.5, 'D5', 0.6, 0.72);
+          addMelody(21.0, 'B4', 1.65, 0.74, 'G4');
+          addMelody(22.5, 'B4', 0.6, 0.64);
+          addMelody(23.0, 'C#5', 0.6, 0.66);
+          addMelody(23.5, 'D5', 0.6, 0.68);
+
+          // Bar 6 (24.0): A
+          addArpBar(24.0, ['A2', 'E3', 'A3', 'B3', 'C#4', 'B3', 'A3', 'E3'], 0.43);
+          addMelody(24.0, 'D5', 0.6, 0.72, 'A4');
+          addMelody(24.5, 'E5', 0.6, 0.74);
+          addMelody(25.0, 'C#5', 1.65, 0.74, 'A4');
+          addMelody(26.5, 'F#4', 0.6, 0.58);
+          addMelody(27.0, 'C#5', 0.6, 0.66);
+          addMelody(27.5, 'C#5', 0.6, 0.68);
+
+          // Bar 7 (28.0): F#m7
+          addArpBar(28.0, ['F#2', 'C#3', 'F#3', 'A3', 'C#4', 'A3', 'F#3', 'C#3'], 0.42);
+          addMelody(28.0, 'C#5', 0.6, 0.7, 'A4');
+          addMelody(28.5, 'D5', 1.1, 0.74, 'A4');
+          addMelody(29.5, 'C#5', 2.6, 0.72, 'A4');
+
+          // Bar 8 (32.0): F#7 dẫn sang nửa sau điệp khúc
+          addArpBar(32.0, ['F#2', 'C#3', 'F#3', 'A#3', 'C#4', null, null, null], 0.4);
+          addMelody(33.5, 'F#5', 0.65, 0.72);
+          addMelody(34.0, 'E5', 0.65, 0.7);
+          addMelody(34.5, 'D5', 0.65, 0.72);
+          addMelody(35.0, 'C#5', 0.65, 0.7);
+          addMelody(35.5, 'B4', 0.65, 0.72);
+
+          // --- ĐOẠN 2: "Có ai chỉ còn một mình mà không ghét những cơn mưa..." ---
+          // Bar 9 (36.0): Gmaj7
+          addArpBar(36.0, ['G2', 'D3', 'G3', 'A3', 'B3', 'A3', 'G3', 'D3'], 0.46);
+          addMelody(36.0, 'B4', 1.65, 0.78, 'G4');
+          addMelody(37.5, 'F#4', 0.6, 0.62);
+          addMelody(38.0, 'B4', 1.1, 0.74);
+          addMelody(39.0, 'F#5', 1.1, 0.82, 'D5');
+
+          // Bar 10 (40.0): A
+          addArpBar(40.0, ['A2', 'E3', 'A3', 'B3', 'C#4', 'B3', 'A3', 'E3'], 0.45);
+          addMelody(40.0, 'F#5', 0.85, 0.8, 'C#5');
+          addMelody(40.75, 'E5', 0.4, 0.7);
+          addMelody(41.0, 'E5', 1.2, 0.74, 'C#5');
+          addMelody(42.0, 'E5', 0.6, 0.68);
+          addMelody(42.5, 'D5', 0.6, 0.68);
+          addMelody(43.0, 'C#5', 0.6, 0.68);
+          addMelody(43.5, 'B4', 0.6, 0.7);
+
+          // Bar 11 (44.0): F#m7
+          addArpBar(44.0, ['F#2', 'C#3', 'F#3', 'A3', 'C#4', 'A3', 'F#3', 'C#3'], 0.45);
+          addMelody(44.0, 'B4', 0.6, 0.74, 'F#4');
+          addMelody(44.5, 'A4', 1.1, 0.72, 'F#4');
+          addMelody(45.5, 'F#4', 0.6, 0.62);
+          addMelody(46.0, 'A4', 1.05, 0.7);
+          addMelody(47.0, 'E5', 1.1, 0.78, 'C#5');
+
+          // Bar 12 (48.0): Bm7
+          addArpBar(48.0, ['B2', 'F#3', 'B3', 'C#4', 'D4', 'C#4', 'B3', 'F#3'], 0.46);
+          addMelody(48.0, 'E5', 0.85, 0.78, 'B4');
+          addMelody(48.75, 'D5', 0.4, 0.7);
+          addMelody(49.0, 'D5', 2.2, 0.76, 'B4');
+          addMelody(51.5, 'D5', 0.6, 0.68);
+
+          // Bar 13 (52.0): Gmaj7
+          addArpBar(52.0, ['G2', 'D3', 'G3', 'A3', 'B3', 'A3', 'G3', 'D3'], 0.45);
+          addMelody(52.0, 'C#5', 0.6, 0.72, 'G4');
+          addMelody(52.5, 'D5', 0.6, 0.74);
+          addMelody(53.0, 'B4', 1.65, 0.76, 'G4');
+          addMelody(54.5, 'B4', 0.6, 0.66);
+          addMelody(55.0, 'C#5', 0.6, 0.68);
+          addMelody(55.5, 'D5', 0.6, 0.7);
+
+          // Bar 14 (56.0): A
+          addArpBar(56.0, ['A2', 'E3', 'A3', 'B3', 'C#4', 'B3', 'A3', 'E3'], 0.44);
+          addMelody(56.0, 'D5', 0.6, 0.74, 'A4');
+          addMelody(56.5, 'E5', 0.6, 0.76);
+          addMelody(57.0, 'C#5', 1.8, 0.74, 'A4');
+          addMelody(59.0, 'F#4', 0.6, 0.6);
+          addMelody(59.5, 'C#5', 0.6, 0.66);
+
+          // Bar 15 (60.0): F#7
+          addArpBar(60.0, ['F#2', 'C#3', 'F#3', 'A#3', 'C#4', 'A#3', 'F#3', 'C#3'], 0.41);
+          addMelody(60.0, 'C#5', 0.85, 0.7, 'A#4');
+          addMelody(60.75, 'D5', 1.35, 0.74, 'A#4');
+          addMelody(62.0, 'C#5', 2.0, 0.68, 'A#4');
+
+          // Bar 16 (64.0): Bm9 kết lắng đọng, êm ái
+          events.push({ beat: 64.0, note: 'B2', dur: 4.0, vel: 0.43, isBass: true });
+          events.push({ beat: 64.25, note: 'F#3', dur: 3.6, vel: 0.35, isBass: true });
+          events.push({ beat: 64.5, note: 'B3', dur: 3.4, vel: 0.35, isBass: false });
+          events.push({ beat: 64.75, note: 'C#4', dur: 3.2, vel: 0.33, isBass: false });
+          events.push({ beat: 65.0, note: 'D4', dur: 3.0, vel: 0.35, isBass: false });
+          events.push({ beat: 65.5, note: 'F#4', dur: 2.6, vel: 0.32, isBass: false });
+          addMelody(64.0, 'B4', 3.8, 0.74, 'D4');
+
+          return events.sort((a, b) => a.beat - b.beat);
+        })();
+
+        // Tạo không gian vang phòng gỗ ấm áp (Warm Stereo Room Reverb) cho tiếng Piano cơ bọc nỉ
+        function createWarmReverb(audioCtx) {
+          const duration = 2.4;
+          const rate = audioCtx.sampleRate;
+          const length = Math.floor(rate * duration);
+          const impulse = audioCtx.createBuffer(2, length, rate);
+          for (let ch = 0; ch < 2; ch++) {
+            const data = impulse.getChannelData(ch);
+            let lastOut = 0;
+            for (let i = 0; i < length; i++) {
+              const t = i / length;
+              const white = Math.random() * 2 - 1;
+              lastOut = (lastOut + 0.075 * white) / 1.075;
+              data[i] = lastOut * Math.pow(1 - t, 2.65) * 0.92;
+            }
+          }
+          const convolver = audioCtx.createConvolver();
+          convolver.buffer = impulse;
+          return convolver;
+        }
+
+        function ensureContext() {
+          try {
+            // Cho phép phát âm thanh mượt trên iPhone iOS 17+ ngay cả khi gạt nút im lặng
+            if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
+              try {
+                navigator.audioSession.type = 'playback';
+              } catch (e) {}
+            }
+
+            if (!ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (AudioCtx) {
+                ctx = new AudioCtx();
+                const compressor = ctx.createDynamicsCompressor();
+                compressor.threshold.value = -18;
+                compressor.knee.value = 20;
+                compressor.ratio.value = 3;
+                compressor.attack.value = 0.01;
+                compressor.release.value = 0.25;
+
+                // Giảm âm lượng tổng xuống mức dịu nhẹ, êm tai cho người đang nghỉ ngơi
+                masterGain = ctx.createGain();
+                masterGain.gain.value = 0.44;
+
+                dryBus = ctx.createGain();
+                dryBus.gain.value = 0.76;
+
+                wetBus = ctx.createGain();
+                wetBus.gain.value = 0.36;
+
+                reverbNode = createWarmReverb(ctx);
+
+                dryBus.connect(compressor);
+                wetBus.connect(reverbNode);
+                reverbNode.connect(compressor);
+                compressor.connect(masterGain);
+                masterGain.connect(ctx.destination);
+              }
+            }
+
+            if (ctx && ctx.state === 'suspended') {
+              ctx.resume().catch(() => {});
+            }
+
+            // Mở khóa Web Audio bắt buộc cho iPhone / iOS Safari ngay trong cử chỉ chạm
+            if (ctx && !isUnlockedIOS) {
+              isUnlockedIOS = true;
+              const silentBuffer = ctx.createBuffer(1, 1, 22050);
+              const silentSource = ctx.createBufferSource();
+              silentSource.buffer = silentBuffer;
+              silentSource.connect(ctx.destination);
+              silentSource.start(0);
+            }
+          } catch (e) {}
+          return ctx;
+        }
+
+        // Tổng hợp phím đàn Piano bọc nỉ êm ái (trầm ấm, âm lượng dịu nhẹ)
+        function triggerPianoKey(noteName, startTime, durationSec, velocity = 0.7, isBass = false) {
+          const audio = ensureContext();
+          if (!audio || !dryBus) return;
+          const freq = noteToFreq(noteName);
+          if (!freq) return;
+
+          try {
+            const voiceGain = audio.createGain();
+            const filter = audio.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.Q.value = 0.6;
+
+            // Cắt bớt dải cao chói gắt để nghe thật êm trên loa iPhone
+            const brightCutoff = Math.min(2200, freq * (isBass ? 3.8 : 3.1));
+            const warmCutoff = Math.max(300, freq * (isBass ? 1.4 : 1.5));
+            filter.frequency.setValueAtTime(brightCutoff, startTime);
+            filter.frequency.exponentialRampToValueAtTime(warmCutoff, startTime + 0.46);
+
+            const peak = velocity * (isBass ? 0.115 : 0.098);
+            const tail = Math.max(0.85, durationSec + (isBass ? 1.45 : 1.0));
+            voiceGain.gain.setValueAtTime(0.0001, startTime);
+            voiceGain.gain.linearRampToValueAtTime(peak, startTime + 0.018);
+            voiceGain.gain.exponentialRampToValueAtTime(peak * 0.48, startTime + 0.35);
+            voiceGain.gain.exponentialRampToValueAtTime(0.0001, startTime + tail);
+
+            const osc1 = audio.createOscillator();
+            osc1.type = 'triangle';
+            osc1.frequency.setValueAtTime(freq, startTime);
+            osc1.detune.setValueAtTime(-0.7, startTime);
+
+            const osc2 = audio.createOscillator();
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(freq, startTime);
+            osc2.detune.setValueAtTime(0.7, startTime);
+
+            const oscHarm2 = audio.createOscillator();
+            const harm2Gain = audio.createGain();
+            oscHarm2.type = 'sine';
+            oscHarm2.frequency.setValueAtTime(freq * 2, startTime);
+            harm2Gain.gain.setValueAtTime(0.22, startTime);
+            harm2Gain.gain.exponentialRampToValueAtTime(0.01, startTime + Math.min(1.1, tail * 0.65));
+
+            const oscHarm3 = audio.createOscillator();
+            const harm3Gain = audio.createGain();
+            oscHarm3.type = 'sine';
+            oscHarm3.frequency.setValueAtTime(freq * 3, startTime);
+            harm3Gain.gain.setValueAtTime(0.07, startTime);
+            harm3Gain.gain.exponentialRampToValueAtTime(0.005, startTime + 0.42);
+
+            osc1.connect(filter);
+            osc2.connect(filter);
+            oscHarm2.connect(harm2Gain);
+            harm2Gain.connect(filter);
+            oscHarm3.connect(harm3Gain);
+            harm3Gain.connect(filter);
+
+            filter.connect(voiceGain);
+            voiceGain.connect(dryBus);
+            voiceGain.connect(wetBus);
+
+            const stopAt = startTime + tail + 0.06;
+            osc1.start(startTime);
+            osc2.start(startTime);
+            oscHarm2.start(startTime);
+            oscHarm3.start(startTime);
+            osc1.stop(stopAt);
+            osc2.stop(stopAt);
+            oscHarm2.stop(stopAt);
+            oscHarm3.stop(stopAt);
+          } catch (e) {}
+        }
+
+        // Bộ lập lịch chính xác theo đồng hồ phần cứng AudioContext
+        function schedulePianoWindow() {
+          if (!isPianoPlaying || !ctx) return;
+          const now = ctx.currentTime;
+          const lookAheadSec = 0.28;
+          const currentLoopStart = songStartAudioTime + loopCount * TOTAL_LOOP_BEATS * SEC_PER_BEAT;
+          const windowEndBeat = (now + lookAheadSec - currentLoopStart) / SEC_PER_BEAT;
+
+          for (let i = 0; i < PIANO_SCORE.length; i++) {
+            const ev = PIANO_SCORE[i];
+            if (ev.beat > scheduledUpToBeat && ev.beat <= windowEndBeat) {
+              const humanize = (Math.random() - 0.5) * 0.014;
+              const eventTime = Math.max(now + 0.01, currentLoopStart + ev.beat * SEC_PER_BEAT + humanize);
+              triggerPianoKey(ev.note, eventTime, ev.dur * SEC_PER_BEAT, ev.vel, ev.isBass);
+            }
+          }
+
+          scheduledUpToBeat = Math.max(scheduledUpToBeat, windowEndBeat);
+          if (scheduledUpToBeat >= TOTAL_LOOP_BEATS) {
+            loopCount++;
+            scheduledUpToBeat = -0.001;
+          }
+        }
+
+        function startPianoSong(resetToStart = true) {
+          const audio = ensureContext();
+          if (!audio) return;
+          if (isPianoPlaying && !resetToStart) return;
+
+          stopPianoSong();
+          isPianoPlaying = true;
+          loopCount = 0;
+          scheduledUpToBeat = -0.001;
+          songStartAudioTime = audio.currentTime + 0.08;
+          schedulePianoWindow();
+          schedulerTimer = setInterval(schedulePianoWindow, 75);
+        }
+
+        function stopPianoSong() {
+          isPianoPlaying = false;
+          if (schedulerTimer) {
+            clearInterval(schedulerTimer);
+            schedulerTimer = null;
+          }
+        }
+
+        function getPianoProgressRatio() {
+          if (!isPianoPlaying || !ctx) return 0;
+          const elapsedSec = Math.max(0, ctx.currentTime - songStartAudioTime);
+          const loopSec = TOTAL_LOOP_BEATS * SEC_PER_BEAT;
+          return (elapsedSec % loopSec) / loopSec;
+        }
+
+        function playTone(freq, duration = 0.25, type = 'sine', volume = 0.045, slideTo = null) {
+          const audio = ensureContext();
+          if (!audio || !freq) return;
+          try {
+            const now = audio.currentTime;
+            const osc = audio.createOscillator();
+            const gain = audio.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+            if (slideTo) {
+              osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+            }
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(volume, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+            osc.connect(gain);
+            gain.connect(audio.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+          } catch (e) {}
+        }
+
+        function playSquishSound(isPress = true) {
+          const base = isPress ? 290 + Math.random() * 55 : 410 + Math.random() * 70;
+          const target = isPress ? base * 0.72 : base * 1.25;
+          playTone(base, isPress ? 0.14 : 0.18, 'sine', 0.04, target);
+        }
+
+        function playSentenceSparkle(step) {
+          const scale = [493.88, 554.37, 622.25, 739.99];
+          playTone(scale[step % scale.length], 0.45, 'sine', 0.02);
+        }
+
+        function playWaterDrop(count) {
+          const base = 440 + count * 48;
+          playTone(base, 0.16, 'sine', 0.04, base * 1.35);
+        }
+
+        function playHappyChord() {
+          [440.0, 554.37, 659.25, 830.61].forEach((f, i) => {
+            setTimeout(() => playTone(f, 0.45, 'triangle', 0.028), i * 70);
+          });
+        }
+
+        return {
+          ensureContext,
+          playSquishSound,
+          playSentenceSparkle,
+          playWaterDrop,
+          playHappyChord,
+          startPianoSong,
+          stopPianoSong,
+          getPianoProgressRatio,
+        };
+      })();
+
+      /* =====================================================================
+         3. TRÌNH QUẢN LÝ NHẠC (TỰ BẬT PIANO KHI MỞ SÁCH + TÙY CHỌN YOUTUBE 1:39-2:20)
+         ===================================================================== */
+      const MusicController = (() => {
+        let player = null;
+        let isYTReady = false;
+        let wantsPlay = false;
+        let isPlaying = false;
+        let mode = 'piano'; // 'piano' | 'youtube'
+        let ytFailed = false;
+        let loopMonitor = null;
+        let fallbackCheckTimer = null;
+
+        const vinylDisc = document.getElementById('vinylDisc');
+        const musicTitle = document.getElementById('musicTitle');
+        const musicProgressBar = document.getElementById('musicProgressBar');
+        const musicToggleBtn = document.getElementById('musicToggleBtn');
+        const musicModeSwitchBtn = document.getElementById('musicModeSwitchBtn');
+
+        function updateUIPlaying(playing) {
+          isPlaying = playing;
+          if (playing) {
+            vinylDisc.classList.remove('paused');
+            musicToggleBtn.textContent = '⏸';
+          } else {
+            vinylDisc.classList.add('paused');
+            musicToggleBtn.textContent = '▶';
+          }
+        }
+
+        function startMonitor() {
+          if (loopMonitor) clearInterval(loopMonitor);
+          loopMonitor = setInterval(() => {
+            if (!isPlaying) return;
+
+            if (mode === 'youtube' && player && typeof player.getCurrentTime === 'function') {
+              try {
+                const cur = player.getCurrentTime();
+                if (cur >= YT_END_SEC || cur < YT_START_SEC - 1.5) {
+                  player.seekTo(YT_START_SEC, true);
+                  player.playVideo();
+                }
+                const displaySec = Math.min(YT_END_SEC, Math.max(YT_START_SEC, cur));
+                const pct = ((displaySec - YT_START_SEC) / YT_SEGMENT_DURATION) * 100;
+                musicProgressBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+              } catch (e) {}
+            } else if (mode === 'piano') {
+              const ratio = SoundEngine.getPianoProgressRatio();
+              const pct = ratio * 100;
+              musicProgressBar.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+            }
+          }, 220);
+        }
+
+        function playPianoMode() {
+          wantsPlay = true;
+          mode = 'piano';
+          if (fallbackCheckTimer) clearTimeout(fallbackCheckTimer);
+          try {
+            if (player && typeof player.pauseVideo === 'function') {
+              player.pauseVideo();
+            }
+          } catch (e) {}
+          musicTitle.textContent = 'Dưới Những Cơn Mưa';
+          musicModeSwitchBtn.textContent = '🎹';
+          SoundEngine.startPianoSong(true);
+          updateUIPlaying(true);
+          startMonitor();
+        }
+
+        function playYouTubeSegment() {
+          wantsPlay = true;
+          mode = 'youtube';
+          SoundEngine.stopPianoSong();
+          musicTitle.textContent = 'Dưới Những Cơn Mưa';
+          musicModeSwitchBtn.textContent = '🎧';
+
+          if (ytFailed) {
+            playPianoMode();
+            return;
+          }
+
+          if (isYTReady && player && typeof player.seekTo === 'function') {
+            try {
+              player.setVolume(45);
+              player.seekTo(YT_START_SEC, true);
+              player.playVideo();
+              updateUIPlaying(true);
+              startMonitor();
+
+              if (fallbackCheckTimer) clearTimeout(fallbackCheckTimer);
+              fallbackCheckTimer = setTimeout(() => {
+                try {
+                  if (mode === 'youtube' && wantsPlay && player && typeof player.getPlayerState === 'function') {
+                    const st = player.getPlayerState();
+                    if (st !== 1 && st !== 3) {
+                      playPianoMode();
+                    }
+                  }
+                } catch (e) {
+                  playPianoMode();
+                }
+              }, 3500);
+            } catch (e) {
+              playPianoMode();
+            }
+          } else {
+            playPianoMode();
+          }
+        }
+
+        function startOnBookOpen() {
+          playPianoMode();
+        }
+
+        function pauseAll() {
+          wantsPlay = false;
+          if (fallbackCheckTimer) clearTimeout(fallbackCheckTimer);
+          SoundEngine.stopPianoSong();
+          try {
+            if (player && typeof player.pauseVideo === 'function') {
+              player.pauseVideo();
+            }
+          } catch (e) {}
+          updateUIPlaying(false);
+        }
+
+        function togglePlayPause() {
+          if (isPlaying) {
+            pauseAll();
+          } else if (mode === 'piano') {
+            playPianoMode();
+          } else {
+            playYouTubeSegment();
+          }
+        }
+
+        function replayFromStart() {
+          if (mode === 'piano') {
+            playPianoMode();
+            showToast('🎹', 'Phát lại giai điệu Piano êm ái cho cậu!');
+          } else {
+            playYouTubeSegment();
+            showToast('♫', 'Phát lại đoạn nhạc YouTube từ 1:39 đến 2:20!');
+          }
+        }
+
+        function toggleAudioSource() {
+          if (mode === 'piano') {
+            ytFailed = false;
+            playYouTubeSegment();
+            showToast('🎧', 'Đang thử phát bản gốc YouTube (1:39 – 2:20)...');
+          } else {
+            playPianoMode();
+            showToast('🎹', 'Đã chuyển sang bản Piano êm ái!');
+          }
+        }
+
+        function initYouTubeAPI() {
+          window.onYouTubeIframeAPIReady = function () {
+            try {
+              const playerVars = {
+                autoplay: 0,
+                controls: 0,
+                disablekb: 1,
+                fs: 0,
+                modestbranding: 1,
+                rel: 0,
+                playsinline: 1,
+                start: YT_START_SEC,
+                end: YT_END_SEC,
+              };
+              if (window.location && /^https?:/.test(window.location.protocol)) {
+                playerVars.origin = window.location.origin;
+              }
+
+              player = new YT.Player('yt-player', {
+                height: '2',
+                width: '2',
+                videoId: YT_VIDEO_ID,
+                playerVars,
+                events: {
+                  onReady: () => {
+                    isYTReady = true;
+                    if (wantsPlay && mode === 'youtube') {
+                      playYouTubeSegment();
+                    }
+                  },
+                  onStateChange: (event) => {
+                    if (mode !== 'youtube') return;
+                    if (event.data === 0) {
+                      player.seekTo(YT_START_SEC, true);
+                      player.playVideo();
+                    } else if (event.data === 1) {
+                      updateUIPlaying(true);
+                      startMonitor();
+                    }
+                  },
+                  onError: () => {
+                    ytFailed = true;
+                    if (wantsPlay && mode === 'youtube') {
+                      playPianoMode();
+                    }
+                  },
+                },
+              });
+            } catch (err) {
+              ytFailed = true;
+            }
+          };
+
+          const tag = document.createElement('script');
+          tag.src = 'https://www.youtube.com/iframe_api';
+          tag.async = true;
+          tag.onerror = () => {
+            ytFailed = true;
+          };
+          document.head.appendChild(tag);
+        }
+
+        return {
+          initYouTubeAPI,
+          startOnBookOpen,
+          pauseAll,
+          togglePlayPause,
+          replayFromStart,
+          toggleAudioSource,
+        };
+      })();
+
+      /* =====================================================================
+         4. HỆ THỐNG HIỆN THƯ TỪNG CÂU MỘT (CHẬM RÃI, TỰ ĐỘNG & KHÔNG PANEL DƯỚI)
+         ===================================================================== */
+      const LetterRevealer = (() => {
+        let timers = [];
+
+        function escapeHtml(str) {
+          return str
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+        }
+
+        function clearTimers() {
+          timers.forEach((id) => clearTimeout(id));
+          timers = [];
+        }
+
+        function resetView() {
+          LETTER_SENTENCES.forEach((_, idx) => {
+            const block = document.getElementById(`sentence-${idx}`);
+            const textEl = document.getElementById(`sentence-text-${idx}`);
+            if (textEl) textEl.innerHTML = '';
+            if (block) {
+              block.classList.remove('visible', 'sentence-active-glow');
+              if (idx < LETTER_SENTENCES.length - 1) {
+                block.classList.add('sentence-settled');
+              }
+            }
+          });
+        }
+
+        function typeSentence(index, onComplete) {
+          const fullText = LETTER_SENTENCES[index];
+          const block = document.getElementById(`sentence-${index}`);
+          const textEl = document.getElementById(`sentence-text-${index}`);
+          if (!fullText || !block || !textEl) {
+            if (onComplete) onComplete();
+            return;
+          }
+
+          const isLast = index === LETTER_SENTENCES.length - 1;
+          block.classList.add('visible');
+          if (!isLast) {
+            block.classList.remove('sentence-settled');
+            block.classList.add('sentence-active-glow');
+          }
+
+          SoundEngine.playSentenceSparkle(index);
+
+          let charPos = 0;
+
+          function stepChar() {
+            charPos++;
+            const currentSlice = fullText.slice(0, charPos);
+            const cursorHtml = '<span class="ink-cursor" aria-hidden="true"></span>';
+
+            if (index === 0) {
+              const firstChar = escapeHtml(currentSlice.charAt(0));
+              const restText = escapeHtml(currentSlice.slice(1));
+              textEl.innerHTML = `<span class="literary-dropcap">${firstChar}</span>${restText}${cursorHtml}`;
+            } else {
+              textEl.innerHTML = `${escapeHtml(currentSlice)}${cursorHtml}`;
+            }
+
+            if (charPos < fullText.length) {
+              const lastChar = currentSlice.charAt(currentSlice.length - 1);
+              let delay = isLast ? 95 : 42;
+              if (lastChar === ',' || lastChar === ';') delay = 190;
+              else if (lastChar === '.' || lastChar === '!') delay = 260;
+
+              const t = setTimeout(stepChar, delay);
+              timers.push(t);
+            } else {
+              // Gõ xong câu: bỏ con trỏ mực và chuyển sang trạng thái lắng dịu
+              if (index === 0) {
+                textEl.innerHTML = `<span class="literary-dropcap">${escapeHtml(fullText.charAt(0))}</span>${escapeHtml(fullText.slice(1))}`;
+              } else {
+                textEl.textContent = fullText;
+              }
+
+              if (!isLast) {
+                const settleTimer = setTimeout(() => {
+                  block.classList.remove('sentence-active-glow');
+                  block.classList.add('sentence-settled');
+                }, 480);
+                timers.push(settleTimer);
+              } else {
+                // Hiệu ứng nở cánh hoa hồng & trái tim khi hiện xong "Luv u !!!"
+                SoundEngine.playHappyChord();
+                const rect = block.getBoundingClientRect();
+                PetalWorld.spawnBurst(
+                  rect.left + rect.width * 0.72,
+                  rect.top + rect.height * 0.4,
+                  32,
+                  true
+                );
+              }
+
+              if (onComplete) {
+                const pauseAfter = isLast ? 0 : 820;
+                const nextTimer = setTimeout(onComplete, pauseAfter);
+                timers.push(nextTimer);
+              }
+            }
+          }
+
+          const startDelay = setTimeout(stepChar, 220);
+          timers.push(startDelay);
+        }
+
+        function startFromBeginning() {
+          clearTimers();
+          resetView();
+
+          function revealIndex(idx) {
+            if (idx >= LETTER_SENTENCES.length) return;
+            typeSentence(idx, () => revealIndex(idx + 1));
+          }
+
+          const initialTimer = setTimeout(() => revealIndex(0), 420);
+          timers.push(initialTimer);
+        }
+
+        return {
+          startFromBeginning,
+          clearTimers,
+        };
+      })();
+
+      /* =====================================================================
+         5. THẾ GIỚI CÁNH HOA HỒNG & BỤI NẮNG RƠI TƯƠNG TÁC (CANVAS 60FPS)
+         ===================================================================== */
+      const PetalWorld = (() => {
+        let canvas = null;
+        let ctx = null;
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        let rafId = null;
+
+        const ambientPetals = [];
+        const sunDust = [];
+        const burstParticles = [];
+        let windDrift = 0;
+
+        const PETAL_COLORS = [
+          '#FF5C9D',
+          '#FF85B8',
+          '#FFB3D1',
+          '#FFD038',
+          '#FFE680',
+          '#FF6DA8',
+        ];
+
+        function resizeCanvas() {
+          if (!canvas || !ctx) return;
+          width = window.innerWidth;
+          height = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function createAmbientPetal(randomY = false) {
+          return {
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : -20 - Math.random() * 60,
+            size: 6 + Math.random() * 8,
+            speedY: 0.45 + Math.random() * 0.85,
+            swayAmp: 0.4 + Math.random() * 1.1,
+            swaySpeed: 0.01 + Math.random() * 0.018,
+            phase: Math.random() * Math.PI * 2,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.032,
+            color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+            alpha: 0.45 + Math.random() * 0.42,
+          };
+        }
+
+        function createSunDust() {
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 1.5 + Math.random() * 2.6,
+            speedY: -0.12 - Math.random() * 0.22,
+            phase: Math.random() * Math.PI * 2,
+            color: Math.random() > 0.4 ? '#FFD859' : '#FFA6CA',
+          };
+        }
+
+        function drawPetalShape(c, size, color, alpha) {
+          c.save();
+          c.globalAlpha = Math.max(0, Math.min(1, alpha));
+          c.fillStyle = color;
+          c.beginPath();
+          c.moveTo(0, -size * 0.55);
+          c.bezierCurveTo(size * 0.72, -size * 0.45, size * 0.75, size * 0.52, 0, size * 0.65);
+          c.bezierCurveTo(-size * 0.75, size * 0.52, -size * 0.72, -size * 0.45, 0, -size * 0.55);
+          c.fill();
+          c.restore();
+        }
+
+        function drawHeartShape(c, size, color, alpha) {
+          c.save();
+          c.globalAlpha = Math.max(0, Math.min(1, alpha));
+          c.fillStyle = color;
+          const s = size * 0.6;
+          c.beginPath();
+          c.moveTo(0, s * 0.35);
+          c.bezierCurveTo(0, -s * 0.25, -s, -s * 0.25, -s, s * 0.35);
+          c.bezierCurveTo(-s, s * 0.95, 0, s * 1.28, 0, s * 1.5);
+          c.bezierCurveTo(0, s * 1.28, s, s * 0.95, s, s * 0.35);
+          c.bezierCurveTo(s, -s * 0.25, 0, -s * 0.25, 0, s * 0.35);
+          c.fill();
+          c.restore();
+        }
+
+        function spawnBurst(x, y, count = 24, includeHearts = false) {
+          const safeX = Number.isFinite(x) ? x : width * 0.5;
+          const safeY = Number.isFinite(y) ? y : height * 0.45;
+          for (let i = 0; i < count; i++) {
+            const theta = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+            const speed = 1.8 + Math.random() * 4.4;
+            burstParticles.push({
+              x: safeX,
+              y: safeY,
+              vx: Math.cos(theta) * speed,
+              vy: Math.sin(theta) * speed - 1.6,
+              gravity: 0.065 + Math.random() * 0.035,
+              size: 7 + Math.random() * 7.5,
+              angle: Math.random() * Math.PI * 2,
+              spin: (Math.random() - 0.5) * 0.12,
+              alpha: 1,
+              decay: 0.011 + Math.random() * 0.008,
+              color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)],
+              isHeart: includeHearts && Math.random() < 0.42,
+            });
+          }
+        }
+
+        function tick() {
+          if (!ctx) return;
+          ctx.clearRect(0, 0, width, height);
+
+          // Bụi nắng lấp lánh nhẹ
+          for (let i = 0; i < sunDust.length; i++) {
+            const d = sunDust[i];
+            d.y += d.speedY;
+            d.phase += 0.025;
+            if (d.y < -10) {
+              d.y = height + 10;
+              d.x = Math.random() * width;
+            }
+            const glowAlpha = 0.22 + (Math.sin(d.phase) + 1) * 0.22;
+            ctx.save();
+            ctx.globalAlpha = glowAlpha;
+            ctx.fillStyle = d.color;
+            ctx.beginPath();
+            ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Cánh hoa hồng rơi dịu dàng
+          for (let i = 0; i < ambientPetals.length; i++) {
+            const p = ambientPetals[i];
+            p.phase += p.swaySpeed;
+            p.x += Math.sin(p.phase) * p.swayAmp + windDrift;
+            p.y += p.speedY;
+            p.angle += p.spin;
+
+            if (p.y > height + 24 || p.x < -30 || p.x > width + 30) {
+              ambientPetals[i] = createAmbientPetal(false);
+            }
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            drawPetalShape(ctx, p.size, p.color, p.alpha);
+            ctx.restore();
+          }
+
+          // Hạt bung nở (cánh hoa & trái tim khi tương tác)
+          for (let i = burstParticles.length - 1; i >= 0; i--) {
+            const b = burstParticles[i];
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vy += b.gravity;
+            b.vx *= 0.985;
+            b.angle += b.spin;
+            b.alpha -= b.decay;
+
+            if (b.alpha <= 0.02) {
+              burstParticles.splice(i, 1);
+              continue;
+            }
+
+            ctx.save();
+            ctx.translate(b.x, b.y);
+            ctx.rotate(b.angle);
+            if (b.isHeart) {
+              drawHeartShape(ctx, b.size, b.color, b.alpha);
+            } else {
+              drawPetalShape(ctx, b.size, b.color, b.alpha);
+            }
+            ctx.restore();
+          }
+
+          windDrift *= 0.96;
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function init() {
+          canvas = document.getElementById('petalCanvas');
+          if (!canvas) return;
+          try {
+            ctx = canvas.getContext('2d');
+          } catch (e) {
+            return;
+          }
+          if (!ctx) return;
+
+          resizeCanvas();
+          window.addEventListener('resize', resizeCanvas, { passive: true });
+
+          const isSmallScreen = width < 640;
+          const petalCount = isSmallScreen ? 18 : 28;
+          const dustCount = isSmallScreen ? 12 : 20;
+
+          ambientPetals.length = 0;
+          sunDust.length = 0;
+          for (let i = 0; i < petalCount; i++) ambientPetals.push(createAmbientPetal(true));
+          for (let i = 0; i < dustCount; i++) sunDust.push(createSunDust());
+
+          window.addEventListener(
+            'pointermove',
+            (e) => {
+              const norm = (e.clientX / Math.max(1, width) - 0.5) * 0.7;
+              windDrift = norm;
+            },
+            { passive: true }
+          );
+
+          if (rafId) cancelAnimationFrame(rafId);
+          tick();
+        }
+
+        return {
+          init,
+          spawnBurst,
+        };
+      })();
+
+      /* =====================================================================
+         6. BÉ SQUISHY TƯƠNG TÁC ĐÀN HỒI CHẬM TĂNG (SLOW-RISING FOAM)
+         ===================================================================== */
+      const SquishyCompanion = (() => {
+        let currentType = 'cat';
+        let squishCount = 0;
+        let isPressing = false;
+        let squishAmount = 0;
+        let wasSquishedFace = false;
+
+        const SQUISH_MESSAGES = [
+          'Ư ư mềm quá nè, bóp tớ xong cậu nhớ bớt mệt đi nhé! 💗',
+          'Bóp thêm cái nữa cho cơn sốt cao chạy mất dép luôn nào! ✨',
+          'Cố gắng ăn thêm vài thìa cháo ấm nhé cậu ơi 🍲',
+          'Bóp tớ mềm xốp như mây nè, cậu ngoan lắm! ☁️🌸',
+          'Uống thêm ngụm nước ấm rồi nghỉ ngơi thật êm nhé 💧',
+          'Tớ đang truyền 1000% năng lượng màu hồng sáng sang cho cậu! 💖',
+          'Mau khỏe nha, còn đi làm và đi chơi cùng nhau nữa đó! 🌹☀️',
+        ];
+
+        function getSquishySvg(type, squished) {
+          const eyes = squished
+            ? `<path d="M40 66 L50 71 L40 76" stroke="#4A2B36" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+               <path d="M100 66 L90 71 L100 76" stroke="#4A2B36" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+            : `<circle cx="48" cy="70" r="5" fill="#4A2B36"/>
+               <circle cx="92" cy="70" r="5" fill="#4A2B36"/>
+               <circle cx="50" cy="68" r="1.8" fill="#FFFFFF"/>
+               <circle cx="94" cy="68" r="1.8" fill="#FFFFFF"/>`;
+
+          const mouth = squished
+            ? `<path d="M62 79 Q70 88 78 79" stroke="#4A2B36" stroke-width="2.8" stroke-linecap="round" fill="#FF94BD"/>`
+            : `<path d="M63 79 Q66.5 83 70 79 Q73.5 83 77 79" stroke="#4A2B36" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+
+          if (type === 'peach') {
+            return `
+              <svg class="w-full h-full" viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="peachGrad" cx="38%" cy="32%" r="68%">
+                    <stop offset="0%" stop-color="#FFF5F8"/>
+                    <stop offset="52%" stop-color="#FFB6D2"/>
+                    <stop offset="100%" stop-color="#FF6EA8"/>
+                  </radialGradient>
+                </defs>
+                <!-- Lá xanh xinh phía trên trái đào -->
+                <path d="M70 28 C58 10, 38 14, 42 28 C52 32, 62 32, 70 28 Z" fill="#8CD790" stroke="#4D9E63" stroke-width="2"/>
+                <path d="M70 28 C82 10, 102 14, 98 28 C88 32, 78 32, 70 28 Z" fill="#77C87D" stroke="#4D9E63" stroke-width="2"/>
+                <!-- Thân đào má phính mềm mịn -->
+                <path d="M70 26 C106 24, 126 54, 120 84 C114 112, 92 122, 70 120 C48 122, 26 112, 20 84 C14 54, 34 24, 70 26 Z" fill="url(#peachGrad)" stroke="#FF5C9D" stroke-width="2.8"/>
+                <ellipse cx="48" cy="44" rx="14" ry="7" transform="rotate(-24 48 44)" fill="#FFFFFF" opacity="0.65"/>
+                <ellipse cx="34" cy="80" rx="10" ry="6" fill="#FF5C9D" opacity="0.38"/>
+                <ellipse cx="106" cy="80" rx="10" ry="6" fill="#FF5C9D" opacity="0.38"/>
+                ${eyes}
+                ${mouth}
+              </svg>`;
+          }
+
+          if (type === 'bunny') {
+            return `
+              <svg class="w-full h-full" viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <radialGradient id="bunnyGrad" cx="40%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#FFFDF2"/>
+                    <stop offset="60%" stop-color="#FFE885"/>
+                    <stop offset="100%" stop-color="#FFC933"/>
+                  </radialGradient>
+                </defs>
+                <!-- Đôi tai thỏ dài mềm mại -->
+                <ellipse cx="47" cy="28" rx="12" ry="24" transform="rotate(-12 47 28)" fill="#FFF4B8" stroke="#F5B800" stroke-width="2.6"/>
+                <ellipse cx="47" cy="29" rx="6" ry="15" transform="rotate(-12 47 29)" fill="#FFB3D1"/>
+                <ellipse cx="93" cy="28" rx="12" ry="24" transform="rotate(12 93 28)" fill="#FFF4B8" stroke="#F5B800" stroke-width="2.6"/>
+                <ellipse cx="93" cy="29" rx="6" ry="15" transform="rotate(12 93 29)" fill="#FFB3D1"/>
+                <!-- Thân thỏ bơ vàng tròn vo -->
+                <ellipse cx="70" cy="78" rx="50" ry="42" fill="url(#bunnyGrad)" stroke="#F5B800" stroke-width="2.8"/>
+                <ellipse cx="48" cy="54" rx="13" ry="6.5" transform="rotate(-20 48 54)" fill="#FFFFFF" opacity="0.72"/>
+                <ellipse cx="34" cy="82" rx="10" ry="6" fill="#FF85B8" opacity="0.48"/>
+                <ellipse cx="106" cy="82" rx="10" ry="6" fill="#FF85B8" opacity="0.48"/>
+                ${eyes}
+                ${mouth}
+              </svg>`;
+          }
+
+          // Mặc định: Mèo Dâu Hồng (cat)
+          return `
+            <svg class="w-full h-full" viewBox="0 0 140 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="catGrad" cx="38%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="58%" stop-color="#FFE0EC"/>
+                  <stop offset="100%" stop-color="#FF9CC4"/>
+                </radialGradient>
+              </defs>
+              <!-- Đôi tai mèo hồng -->
+              <path d="M28 54 L22 18 L54 36 Z" fill="#FFE0EC" stroke="#FF6DA8" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M31 46 L28 27 L46 37 Z" fill="#FF94BD"/>
+              <path d="M112 54 L118 18 L86 36 Z" fill="#FFE0EC" stroke="#FF6DA8" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M109 46 L112 27 L94 37 Z" fill="#FF94BD"/>
+              <!-- Thân mèo tròn phính đàn hồi -->
+              <ellipse cx="70" cy="76" rx="52" ry="43" fill="url(#catGrad)" stroke="#FF6DA8" stroke-width="2.8"/>
+              <ellipse cx="47" cy="52" rx="14" ry="6.5" transform="rotate(-20 47 52)" fill="#FFFFFF" opacity="0.78"/>
+              <!-- Má hồng & râu mèo -->
+              <ellipse cx="34" cy="81" rx="10" ry="5.8" fill="#FF6DA8" opacity="0.42"/>
+              <ellipse cx="106" cy="81" rx="10" ry="5.8" fill="#FF6DA8" opacity="0.42"/>
+              <path d="M18 72 L30 74 M17 81 L29 81" stroke="#B86B87" stroke-width="2" stroke-linecap="round"/>
+              <path d="M122 72 L110 74 M123 81 L111 81" stroke="#B86B87" stroke-width="2" stroke-linecap="round"/>
+              ${eyes}
+              ${mouth}
+            </svg>`;
+        }
+
+        function init() {
+          const hitArea = document.getElementById('squishyHitArea');
+          const svgWrap = document.getElementById('squishySvgWrap');
+          const counterBadge = document.getElementById('squishCounterBadge');
+          const speechBubble = document.getElementById('squishSpeechBubble');
+          const choiceBtns = document.querySelectorAll('.squishy-choice');
+          if (!hitArea || !svgWrap) return;
+
+          function renderFace(squished) {
+            svgWrap.innerHTML = getSquishySvg(currentType, squished);
+          }
+
+          renderFace(false);
+
+          // Vòng lặp vật lý đàn hồi chậm tăng (slow-rising memory foam)
+          function animateFoam() {
+            const target = isPressing ? 1 : 0;
+            const ease = isPressing ? 0.28 : 0.048;
+            squishAmount += (target - squishAmount) * ease;
+            if (Math.abs(target - squishAmount) < 0.002) squishAmount = target;
+
+            const sx = 1 + squishAmount * 0.24;
+            const sy = 1 - squishAmount * 0.34;
+            const ty = squishAmount * 10;
+            hitArea.style.transform = `translateY(${ty.toFixed(2)}px) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+
+            const showSquishedFace = squishAmount > 0.35;
+            if (showSquishedFace !== wasSquishedFace) {
+              wasSquishedFace = showSquishedFace;
+              renderFace(showSquishedFace);
+            }
+
+            requestAnimationFrame(animateFoam);
+          }
+          requestAnimationFrame(animateFoam);
+
+          function handlePressStart(e) {
+            if (e && e.cancelable && e.type === 'touchstart') {
+              e.preventDefault();
+            }
+            if (isPressing) return;
+            isPressing = true;
+            SoundEngine.ensureContext();
+            SoundEngine.playSquishSound(true);
+          }
+
+          function handlePressEnd() {
+            if (!isPressing) return;
+            isPressing = false;
+            squishCount++;
+            SoundEngine.playSquishSound(false);
+
+            if (counterBadge) {
+              counterBadge.textContent = `Đã bóp: ${squishCount} lần`;
+            }
+            if (speechBubble) {
+              const msg = SQUISH_MESSAGES[(squishCount - 1) % SQUISH_MESSAGES.length];
+              speechBubble.textContent = msg;
+              speechBubble.classList.remove('speech-pop');
+              void speechBubble.offsetWidth;
+              speechBubble.classList.add('speech-pop');
+            }
+
+            const rect = hitArea.getBoundingClientRect();
+            PetalWorld.spawnBurst(
+              rect.left + rect.width / 2,
+              rect.top + rect.height * 0.35,
+              10,
+              true
+            );
+          }
+
+          hitArea.addEventListener('pointerdown', handlePressStart);
+          hitArea.addEventListener('pointerup', handlePressEnd);
+          hitArea.addEventListener('pointercancel', handlePressEnd);
+          hitArea.addEventListener('pointerleave', handlePressEnd);
+          hitArea.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handlePressStart(e);
+              setTimeout(handlePressEnd, 240);
+            }
+          });
+
+          // Đổi mẫu Squishy yêu thích
+          choiceBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const nextType = btn.getAttribute('data-squishy');
+              if (!nextType) return;
+              currentType = nextType;
+              renderFace(wasSquishedFace);
+              SoundEngine.ensureContext();
+              SoundEngine.playSquishSound(false);
+
+              choiceBtns.forEach((b) => {
+                b.classList.remove('bg-rosebright-500', 'text-white', 'border-rosebright-500', 'shadow-sm');
+                const t = b.getAttribute('data-squishy');
+                if (t === 'bunny') {
+                  b.classList.add('bg-sunshine-50', 'text-ink-primary', 'border-sunshine-300');
+                } else {
+                  b.classList.add('bg-rosebright-50', 'text-ink-primary', 'border-rosebright-200');
+                }
+              });
+
+              btn.classList.remove(
+                'bg-rosebright-50',
+                'bg-sunshine-50',
+                'text-ink-primary',
+                'border-rosebright-200',
+                'border-sunshine-300'
+              );
+              btn.classList.add('bg-rosebright-500', 'text-white', 'border-rosebright-500', 'shadow-sm');
+            });
+          });
+        }
+
+        return { init };
+      })();
+
+      /* =====================================================================
+         7. PHIẾU CHĂM SÓC NHỎ (ĂN MẤY BỮA, UỐNG THUỐC, UỐNG NƯỚC & CÁI ÔM)
+         ===================================================================== */
+      function initCareChecklist() {
+        // 1) Hôm nay cậu ăn mấy bữa rồi?
+        const mealBtns = document.querySelectorAll('.meal-btn');
+        const mealReply = document.getElementById('mealReply');
+        const MEAL_REPLIES = {
+          '0': 'Ôi đừng để bụng đói nhé! Tuy hơi đắng miệng nhưng cố ăn chút cháo nóng hoặc sữa ấm nha cậu 🍲💗',
+          '1': 'Giỏi rồi, đã được 1 bữa! Lát nhớ cố ăn thêm chút nữa cho có sức hạ sốt nhanh nhé ✨',
+          '2': 'Quá tuyệt luôn! Được 2 bữa rồi, giữ sức thêm chút nữa là sắp khỏe hẳn đó cậu ơi 🌸',
+          '3': 'Xuất sắc 100 điểm luôn! Ăn đủ 3 bữa thế này thì sắp đi làm và đi chơi cùng tớ rồi! 🌹☀️',
+        };
+
+        mealBtns.forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            SoundEngine.ensureContext();
+            const val = btn.getAttribute('data-meal');
+            mealBtns.forEach((b) => {
+              b.classList.remove('bg-rosebright-500', 'text-white', 'border-rosebright-500', 'shadow-sm');
+              b.classList.add('bg-white', 'text-ink-primary', 'border-rosebright-200');
+            });
+            btn.classList.remove('bg-white', 'text-ink-primary', 'border-rosebright-200');
+            btn.classList.add('bg-rosebright-500', 'text-white', 'border-rosebright-500', 'shadow-sm');
+
+            if (mealReply && MEAL_REPLIES[val]) {
+              mealReply.textContent = MEAL_REPLIES[val];
+            }
+
+            if (val === '3' || val === '2') {
+              SoundEngine.playHappyChord();
+              const rect = e.currentTarget.getBoundingClientRect();
+              PetalWorld.spawnBurst(rect.left + rect.width / 2, rect.top, 16, true);
+            } else {
+              SoundEngine.playSquishSound(false);
+            }
+          });
+        });
+
+        // 2) Đánh dấu uống thuốc đầy đủ
+        const medCheckBtn = document.getElementById('medCheckBtn');
+        const medIcon = document.getElementById('medIcon');
+        const medBtnLabel = document.getElementById('medBtnLabel');
+        const medReply = document.getElementById('medReply');
+        let medTaken = false;
+
+        if (medCheckBtn) {
+          medCheckBtn.addEventListener('click', (e) => {
+            SoundEngine.ensureContext();
+            medTaken = !medTaken;
+
+            if (medTaken) {
+              if (medIcon) medIcon.textContent = '✅';
+              if (medBtnLabel) medBtnLabel.textContent = 'Giỏi quá! Cậu đã uống thuốc rồi 💗';
+              if (medReply) {
+                medReply.textContent = 'Thưởng cậu 10 bông hoa hồng vì uống thuốc ngoan nhé, nghỉ ngơi cho mau hạ sốt nào!';
+              }
+              medCheckBtn.classList.remove('bg-white', 'border-sunshine-300');
+              medCheckBtn.classList.add('bg-sunshine-200', 'border-sunshine-500');
+              SoundEngine.playHappyChord();
+              const rect = e.currentTarget.getBoundingClientRect();
+              PetalWorld.spawnBurst(rect.left + rect.width / 2, rect.top, 20, true);
+              showToast('💊', 'Cậu uống thuốc ngoan lắm, mau hết sốt nha!');
+            } else {
+              if (medIcon) medIcon.textContent = '⬜';
+              if (medBtnLabel) medBtnLabel.textContent = 'Đánh dấu: Tớ đã uống thuốc rồi!';
+              if (medReply) {
+                medReply.textContent = 'Uống thuốc đúng giờ để cơn sốt cao ngoan ngoãn hạ xuống thật nhanh nào.';
+              }
+              medCheckBtn.classList.remove('bg-sunshine-200', 'border-sunshine-500');
+              medCheckBtn.classList.add('bg-white', 'border-sunshine-300');
+            }
+          });
+        }
+
+        // 3) Đếm cốc nước ấm uống trong ngày
+        const addWaterBtn = document.getElementById('addWaterBtn');
+        const waterCountLabel = document.getElementById('waterCountLabel');
+        const waterCupsRow = document.getElementById('waterCupsRow');
+        let waterCount = 0;
+
+        if (addWaterBtn) {
+          addWaterBtn.addEventListener('click', (e) => {
+            SoundEngine.ensureContext();
+            if (waterCount < 6) {
+              waterCount++;
+              SoundEngine.playWaterDrop(waterCount);
+            } else {
+              SoundEngine.playHappyChord();
+            }
+
+            if (waterCountLabel) {
+              waterCountLabel.textContent = `${waterCount} / 6 cốc`;
+            }
+            if (waterCupsRow) {
+              const cups = waterCupsRow.querySelectorAll('span');
+              cups.forEach((cup, idx) => {
+                if (idx < waterCount) {
+                  cup.classList.remove('opacity-30');
+                  cup.classList.add('opacity-100');
+                }
+              });
+            }
+
+            if (waterCount === 6) {
+              const rect = e.currentTarget.getBoundingClientRect();
+              PetalWorld.spawnBurst(rect.left + rect.width / 2, rect.top, 24, true);
+              showToast('💧', 'Xuất sắc! Cậu đã uống đủ 6 cốc nước ấm hôm nay rồi! ✨');
+            } else {
+              showToast('💧', `Thêm 1 cốc nước ấm nữa rồi (${waterCount}/6 cốc), giỏi lắm!`);
+            }
+          });
+        }
+
+        // 4) Nhận cái ôm ấm áp
+        const warmHugBtn = document.getElementById('warmHugBtn');
+        if (warmHugBtn) {
+          warmHugBtn.addEventListener('click', (e) => {
+            SoundEngine.ensureContext();
+            SoundEngine.playHappyChord();
+            const rect = e.currentTarget.getBoundingClientRect();
+            PetalWorld.spawnBurst(rect.left + rect.width / 2, rect.top, 34, true);
+            showToast('🤗', 'Gửi cậu một cái ôm thật ấm áp, mau khỏe nha! Luv u !!!');
+          });
+        }
+      }
+
+      /* =====================================================================
+         8. KHỞI CHẠY ỨNG DỤNG & CHUYỂN CẢNH MỞ SÁCH
+         ===================================================================== */
+      function initApp() {
+        PetalWorld.init();
+        SquishyCompanion.init();
+        MusicController.initYouTubeAPI();
+        initCareChecklist();
+
+        const coverScene = document.getElementById('coverScene');
+        const bookScene = document.getElementById('bookScene');
+        const bookCoverCard = document.getElementById('bookCoverCard');
+        const openBookBtn = document.getElementById('openBookBtn');
+        const backToCoverBtn = document.getElementById('backToCoverBtn');
+
+        let isBookOpen = false;
+        let isTransitioning = false;
+
+        function openBook() {
+          if (isBookOpen || isTransitioning) return;
+          isTransitioning = true;
+
+          // Mở khóa Web Audio ngay trong cử chỉ chạm đầu tiên (bắt buộc cho iPhone / iOS Safari)
+          SoundEngine.ensureContext();
+          MusicController.startOnBookOpen();
+
+          if (bookCoverCard) {
+            const rect = bookCoverCard.getBoundingClientRect();
+            PetalWorld.spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 26, true);
+            bookCoverCard.classList.add('opening');
+          }
+
+          setTimeout(() => {
+            if (coverScene) coverScene.classList.add('hidden');
+            if (bookScene) {
+              bookScene.classList.remove('hidden');
+              window.scrollTo(0, 0);
+
+              requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                  bookScene.classList.remove('opacity-0');
+                  bookScene.classList.add('opacity-100');
+                });
+              });
+            }
+
+            isBookOpen = true;
+            isTransitioning = false;
+            LetterRevealer.startFromBeginning();
+          }, 560);
+        }
+
+        function closeBook() {
+          if (!isBookOpen || isTransitioning) return;
+          isTransitioning = true;
+
+          LetterRevealer.clearTimers();
+          MusicController.pauseAll();
+
+          if (bookScene) {
+            bookScene.classList.remove('opacity-100');
+            bookScene.classList.add('opacity-0');
+          }
+
+          setTimeout(() => {
+            if (bookScene) bookScene.classList.add('hidden');
+            if (coverScene) coverScene.classList.remove('hidden');
+            if (bookCoverCard) bookCoverCard.classList.remove('opening');
+            window.scrollTo(0, 0);
+
+            isBookOpen = false;
+            isTransitioning = false;
+          }, 420);
+        }
+
+        if (openBookBtn) {
+          openBookBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openBook();
+          });
+        }
+        if (bookCoverCard) {
+          bookCoverCard.addEventListener('click', openBook);
+          bookCoverCard.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openBook();
+            }
+          });
+        }
+        if (backToCoverBtn) {
+          backToCoverBtn.addEventListener('click', closeBook);
+        }
+
+        // Gắn sự kiện cho các nút điều khiển trên thanh nhạc nổi
+        const musicToggleBtn = document.getElementById('musicToggleBtn');
+        const musicReplaySegmentBtn = document.getElementById('musicReplaySegmentBtn');
+        const musicModeSwitchBtn = document.getElementById('musicModeSwitchBtn');
+
+        if (musicToggleBtn) {
+          musicToggleBtn.addEventListener('click', () => {
+            SoundEngine.ensureContext();
+            MusicController.togglePlayPause();
+          });
+        }
+        if (musicReplaySegmentBtn) {
+          musicReplaySegmentBtn.addEventListener('click', () => {
+            SoundEngine.ensureContext();
+            MusicController.replayFromStart();
+          });
+        }
+        if (musicModeSwitchBtn) {
+          musicModeSwitchBtn.addEventListener('click', () => {
+            SoundEngine.ensureContext();
+            MusicController.toggleAudioSource();
+          });
+        }
+
+        // Tự động khôi phục âm thanh khi quay lại trình duyệt trên iPhone Safari
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && isBookOpen) {
+            SoundEngine.ensureContext();
+          }
+        });
+
+        const bouquetModal = document.getElementById('bouquetModal');
+        const closeBouquetBtn = document.getElementById('closeBouquetBtn');
+        const hugBouquetBtn = document.getElementById('hugBouquetBtn');
+
+        function openGrandBouquet() {
+          if (!bouquetModal) return;
+          SoundEngine.ensureContext();
+          SoundEngine.playHappyChord();
+
+          bouquetModal.classList.remove('hidden');
+          bouquetModal.classList.add('flex');
+          bouquetModal.classList.remove('is-open', 'opacity-100');
+          bouquetModal.classList.add('opacity-0');
+
+          // Kích hoạt chuỗi nở bung từng bông hoa hồng mượt mà
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              bouquetModal.classList.remove('opacity-0');
+              bouquetModal.classList.add('opacity-100', 'is-open');
+            });
+          });
+
+          // Tung cánh hoa và trái tim quanh tâm bó hoa
+          PetalWorld.spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 36, true);
+          setTimeout(() => {
+            PetalWorld.spawnBurst(window.innerWidth * 0.35, window.innerHeight * 0.38, 16, true);
+            PetalWorld.spawnBurst(window.innerWidth * 0.65, window.innerHeight * 0.38, 16, true);
+          }, 360);
+        }
+
+        function closeGrandBouquet(withHugToast = false) {
+          if (!bouquetModal) return;
+          bouquetModal.classList.remove('opacity-100', 'is-open');
+          bouquetModal.classList.add('opacity-0');
+          setTimeout(() => {
+            bouquetModal.classList.add('hidden');
+            bouquetModal.classList.remove('flex');
+          }, 380);
+
+          if (withHugToast) {
+            SoundEngine.playHappyChord();
+            PetalWorld.spawnBurst(window.innerWidth * 0.5, window.innerHeight * 0.5, 28, true);
+            showToast('💐', 'Cậu đã ôm trọn bó hoa hồng rực rỡ vào lòng rồi nè! 💗');
+          }
+        }
+
+        document.getElementById('bloomRosesBtn').addEventListener('click', openGrandBouquet);
+        if (closeBouquetBtn) {
+          closeBouquetBtn.addEventListener('click', () => closeGrandBouquet(false));
+        }
+        if (hugBouquetBtn) {
+          hugBouquetBtn.addEventListener('click', () => closeGrandBouquet(true));
+        }
+        if (bouquetModal) {
+          bouquetModal.addEventListener('click', (e) => {
+            if (e.target === bouquetModal) closeGrandBouquet(false);
+          });
+        }
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && bouquetModal && !bouquetModal.classList.contains('hidden')) {
+            closeGrandBouquet(false);
+          }
+        });
+      }
+
+      window.addEventListener('DOMContentLoaded', initApp);
+    })();
+  </script>
+</body>
+</html>
